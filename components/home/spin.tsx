@@ -179,7 +179,7 @@ export function Spin() {
           </div>
         </Reveal>
 
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div key={trackId} id="spin-panel" role="tabpanel" className="mt-6 grid gap-5 lg:gap-6" {...fade}>
             {/* S + P */}
             <div className="grid gap-5 lg:grid-cols-2 lg:gap-6">
@@ -308,7 +308,7 @@ export function Spin() {
 
               <div className="relative flex flex-col overflow-hidden rounded-[28px] border border-rule bg-canvas-deep p-6 sm:p-12">
                 <p className="label">Your best first step</p>
-                <AnimatePresence mode="wait">
+                <AnimatePresence mode="wait" initial={false}>
                   {ready ? (
                     <motion.div key={rec.plan} {...fade} className="mt-6">
                       <p className="font-poster text-[clamp(2.2rem,4vw,3rem)] leading-[0.95] tracking-[-0.01em] text-ink">

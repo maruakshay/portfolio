@@ -582,3 +582,27 @@
 @media (prefers-reduced-motion: reduce) {
   .float-y, .toggle-knob { animation: none; }
 }
+
+/* Scroll reveal (components/home/motion.tsx). Visible by default. Hidden only
+   while <html> has .js-reveal, until the block scrolls into view. */
+html.js-reveal .reveal:not(.is-in) {
+  opacity: 0;
+  transform: translateY(18px);
+}
+html.js-reveal .reveal {
+  transition:
+    opacity 0.55s cubic-bezier(0.25, 1, 0.5, 1) var(--reveal-delay, 0s),
+    transform 0.55s cubic-bezier(0.25, 1, 0.5, 1) var(--reveal-delay, 0s);
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js-reveal .reveal:not(.is-in) {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media print {
+  html.js-reveal .reveal:not(.is-in) {
+    opacity: 1;
+    transform: none;
+  }
+}

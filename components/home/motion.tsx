@@ -1,11 +1,20 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "motion/react";
-import { Fragment, useEffect, useRef, type ReactNode } from "react";
+import { useInView, useReducedMotion } from "motion/react";
+import { Fragment, useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
-const EASE = [0.25, 1, 0.5, 1] as const;
+declare global {
+  interface Window {
+    __revealReady?: boolean;
+  }
+}
 
-/** Fade-and-rise on first scroll into view. Fast, never blocks content. */
+/**
+ * Fade-and-rise on first scroll into view. The content is visible in the server
+ * HTML. It is hidden only while <html> has the `js-reveal` class, which an
+ * inline script in app/layout.tsx adds and removes again if this code does not
+ * start in time. So slow, old or script-blocked browsers always see the content.
+ */
 export function Reveal({
   children,
   delay = 0,
@@ -17,20 +26,33 @@ export function Reveal({
   className?: string;
   as?: "div" | "li" | "section" | "article";
 }) {
-  const reduce = useReducedMotion();
-  const Tag = motion[as];
-  if (reduce) {
-    const Plain = as;
-    return <Plain className={className}>{children}</Plain>;
-  }
+  const ref = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    window.__revealReady = true;
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      el.classList.add("is-in");
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          el.classList.add("is-in");
+          io.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -10% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const Tag = as as "div";
+  const style = delay ? ({ "--reveal-delay": `${delay}s` } as CSSProperties) : undefined;
   return (
-    <Tag
-      className={className}
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      transition={{ duration: 0.55, ease: EASE, delay }}
-    >
+    <Tag ref={ref as React.Ref<HTMLDivElement>} className={`reveal ${className ?? ""}`} style={style}>
       {children}
     </Tag>
   );

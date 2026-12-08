@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { Toaster } from "sonner";
 import { CommandPalette } from "@/components/command-palette";
 import { profile, siteUrl } from "@/lib/content";
+import Script from "next/script";
 
 // Claude-style pairing with free near-matches: Inter Tight (for Styrene) sets
 // all normal text and headlines; Source Serif 4 bold italic (for Tiempos) is
@@ -142,7 +143,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="bg-[#0b0b0c]">
+    <html lang="en" className="bg-[#0b0b0c]" suppressHydrationWarning>
       <body
         className={`${sans.variable} ${serif.variable} ${poster.variable} ${plexMono.variable} antialiased`}
       >
@@ -150,6 +151,11 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c") }}
         />
+        {/* Hide reveal blocks only when JS runs. If the app code does not start
+            within 2.5 s, show everything, so no visitor ever sees a blank page. */}
+        <Script id="reveal-gate" strategy="beforeInteractive">
+          {"(function(){var d=document.documentElement;d.classList.add('js-reveal');setTimeout(function(){if(!window.__revealReady)d.classList.remove('js-reveal')},2500)})();"}
+        </Script>
         {children}
         <CommandPalette />
         <Toaster position="bottom-right" theme="dark" />
