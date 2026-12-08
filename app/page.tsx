@@ -3,15 +3,13 @@ import { Hero } from "@/components/home/hero";
 import { Proof } from "@/components/home/proof";
 import { Work } from "@/components/home/work";
 import { Experience } from "@/components/home/experience";
-import { WhyBreak } from "@/components/home/why-break";
+import { Spin } from "@/components/home/spin";
 import { Services } from "@/components/home/services";
 import { Testimonials } from "@/components/home/testimonials";
 import { Faq } from "@/components/home/faq";
-import { About } from "@/components/home/about";
 import { Lab } from "@/components/home/lab";
 import { ChecklistCard } from "@/components/home/checklist-card";
 import { lab } from "@/lib/home";
-import { leadMagnet } from "@/lib/offer";
 import { FinalCta } from "@/components/home/final-cta";
 import { BeyondWork } from "@/components/home/beyond-work";
 
@@ -28,14 +26,14 @@ export default function Home() {
       <main>
         <Hero />
         <Proof />
-        <WhyBreak />
+        <Spin />
         <Work />
-        <Services />
-        <BeyondWork />
         <Testimonials />
-        <Faq />
         <Experience />
-        <About />
+        <Services />
+        <Faq />
+        {/* Creator and open source come after the buying decision. */}
+        <BeyondWork />
         <Lab
           items={lab.filter((l) => l.slug === "mii-ai-security")}
           label="Open source"
@@ -44,8 +42,8 @@ export default function Home() {
               Built in <em>the open.</em>
             </>
           }
-          aside="The AI-security playbook I maintain publicly. Free to use, read and fork."
-          extra={leadMagnet.endpoint ? <ChecklistCard /> : undefined}
+          aside="I maintain this AI-security playbook in public. You can read it, use it and fork it free of charge."
+          extra={<ChecklistCard />}
         />
       </main>
       <FinalCta />

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Inter_Tight, Source_Serif_4 } from "next/font/google";
+import { Anton, IBM_Plex_Mono, Inter_Tight, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { Toaster } from "sonner";
@@ -20,6 +20,14 @@ const serif = Source_Serif_4({
   subsets: ["latin"],
   weight: ["600", "700"],
   style: ["italic"],
+  display: "swap",
+});
+
+// Heavy condensed poster face for the big display lines (2026-12 revamp).
+const poster = Anton({
+  variable: "--font-poster",
+  subsets: ["latin"],
+  weight: "400",
   display: "swap",
 });
 
@@ -136,7 +144,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="bg-[#0b0b0c]">
       <body
-        className={`${sans.variable} ${serif.variable} ${plexMono.variable} antialiased`}
+        className={`${sans.variable} ${serif.variable} ${poster.variable} ${plexMono.variable} antialiased`}
       >
         <script
           type="application/ld+json"

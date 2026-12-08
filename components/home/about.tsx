@@ -101,20 +101,20 @@ function Icon({ kind }: { kind: SkillIcon }) {
 export function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="border-t border-rule">
-      <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-10">
+      <div className="mx-auto max-w-7xl px-6 py-28 sm:px-8 sm:py-40 lg:py-48 lg:px-10">
         <Reveal className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end lg:gap-20">
           <div>
             <p className="label">What I do</p>
             <h2 id="about-title" className="mt-4 text-[clamp(2.4rem,6vw,4.5rem)] leading-[0.95]">
-              The model <em>and</em> the screen it lives on.
+              The AI <em>and</em> the screen that shows it.
             </h2>
           </div>
           <p className="max-w-[48ch] text-ink-muted">
-            I&apos;m Akshay, a production AI engineer {profile.location === "India" ? "based in India" : ""}, working
-            remotely with teams worldwide. Most AI projects stall between the demo and production. I take them across:
-            the retrieval, the agent, the evals and security, and the interface people actually use.
+            I am Akshay, a production AI engineer {profile.location === "India" ? "in India" : ""}. I work remotely with
+            teams worldwide. Many AI projects stop between the demo and production. I move them to production: the
+            retrieval, the agent, the evals, the security and the interface that people use.
             <span className="mt-4 block">
-              Off the keyboard, I train and share the honest side of getting stronger at{" "}
+              Away from work, I train. I share the real side of getting stronger at{" "}
               <a
                 href={profile.instagramLifts}
                 target="_blank"
@@ -128,7 +128,7 @@ export function About() {
           </p>
         </Reveal>
 
-        <ul className="mt-14 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
+        <ul className="mt-16 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
           {skills.map((s, i) => (
             <Reveal
               as="li"

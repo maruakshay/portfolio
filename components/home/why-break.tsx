@@ -4,7 +4,7 @@ import { SectionHead } from "./section-head";
 
 export function WhyBreak() {
   return (
-    <section aria-labelledby="why-title" className="mx-auto max-w-7xl px-4 pt-24 sm:px-6 sm:pt-32 lg:px-10">
+    <section aria-labelledby="why-title" className="mx-auto max-w-7xl px-6 pt-24 sm:px-6 sm:pt-32 lg:px-10">
       <SectionHead
         id="why-title"
         label="Why AI apps break in production"

@@ -2,10 +2,10 @@
 // (résumé, deep-dives, miii.in). Keep it that way: no invented numbers.
 
 export const hero = {
-  eyebrow: ["Production AI engineer", "sold my AI SaaS", "creator @akshaay.lifts"],
-  headline: ["I take your AI app", "from demo to production."],
-  /** **double-asterisks** mark the phrases the hero highlights. */
-  sub: "**Secured**, **cheaper to run**, and **trusted by your customers**. I harden the app, lock down the AI, and cut your AI bill, so you can say yes to real users and **enterprise deals**.",
+  eyebrow: ["Full-time freelance AI engineer"],
+  /** Two tracks in two lines: build the feature, then secure it. */
+  headline: ["Build the AI.", "Make it secure."],
+  sub: "Need a new AI feature, or an AI app you can trust with real customers? I will help you pick the right move, then build it with you.",
 };
 
 /** How I work: trust first, then deep understanding of the client's customers. */
@@ -52,35 +52,39 @@ export const risks = [
 export const faq = [
   {
     q: "Do you work with apps built with Cursor, Lovable, Bolt or Replit?",
-    a: "Yes. Many of my clients built fast with AI tools and now need it production-ready.",
+    a: "Yes. Many of my clients used AI tools to build fast. Now their app must be ready for production.",
   },
   {
-    q: "What stack do you work with?",
-    a: "React, Next.js, TypeScript, Node, AWS (including Bedrock), and most major AI providers, cloud or local.",
+    q: "Which technologies do you use?",
+    a: "React, Next.js, TypeScript, Node and AWS (with Bedrock). I also use most large AI providers, in the cloud or on a local machine.",
+  },
+  {
+    q: "What is the Trust Score?",
+    a: "A score from 0 to 100 that I give your app in the audit. It covers security, AI cost and reliability. You see a score for each area and a total, so you know what to fix first and can measure the change after the fixes.",
   },
   {
     q: "Do you need access to my code?",
-    a: "For the audit, yes: read access to the repo and a staging environment. I sign an NDA before starting.",
+    a: "For the audit, yes. I need read access to the repository and to a staging environment. I sign an NDA before I start.",
   },
   {
-    q: "Will you test my live app for vulnerabilities?",
-    a: "Only with your written permission, and preferably on staging.",
+    q: "Do you test my live app for vulnerabilities?",
+    a: "Only when you give me written permission. I prefer to test on staging.",
   },
   {
-    q: "What time zones do you work in?",
-    a: "I'm based in India and work remotely with US and EU teams, with daily overlap hours.",
+    q: "Which time zones do you work in?",
+    a: "I live in India. I work remotely with teams in the US and the EU. We have shared work hours each day.",
   },
   {
-    q: "What if I just want a feature built?",
-    a: "Happy to talk, but my focus is making AI apps secure, cheaper and reliable.",
+    q: "Can I hire you just to build a feature?",
+    a: "Yes. That is the AI Feature Sprint. I build assistants, RAG on your documents, agents or streaming interfaces. I include the security checks from the start, so you build the feature only one time.",
   },
 ];
 
 /** What happens on the intro call. Removes the "what am I signing up for" doubt. */
 export const callSteps = [
-  { n: "01", t: "You show me the demo", d: "Or describe the feature. No deck, no prep needed." },
-  { n: "02", t: "I tell you what breaks", d: "Where it will fail in production: cost, accuracy, security, speed." },
-  { n: "03", t: "You leave with next steps", d: "A clear path to ship it, whether or not we work together." },
+  { n: "01", t: "You show me the demo", d: "Or you describe the feature. You do not need slides or preparation." },
+  { n: "02", t: "I tell you what can fail", d: "I show where it can fail in production: cost, accuracy, security and speed." },
+  { n: "03", t: "You get the next steps", d: "You get a clear plan to ship it, if we work together or not." },
 ];
 
 export interface ProofItem {
@@ -93,11 +97,11 @@ export interface ProofItem {
 }
 
 export const proofStrip: ProofItem[] = [
-  { value: 40, suffix: "K+", label: "users on the AI SaaS I founded" },
-  { word: "Sold", label: "that AI SaaS, Remote Leaps" },
-  { value: 45, prefix: "~", suffix: "%", label: "AI cost cut on an enterprise assistant" },
-  { word: "OWASP", label: "LLM Top 10 hardened, in a SOC2 / GDPR product" },
-  { value: 58, label: "open AI-security guides I maintain" },
+  { value: 40, suffix: "K+", label: "users on the AI SaaS that I founded" },
+  { word: "Sold", label: "I sold that AI SaaS, Remote Leaps" },
+  { value: 45, prefix: "~", suffix: "%", label: "less AI work per question on an enterprise assistant" },
+  { word: "OWASP", label: "LLM Top 10 protection in a SOC2 / GDPR product" },
+  { value: 58, label: "open AI-security guides that I maintain" },
 ];
 
 export type PreviewKind = "juno" | "leaps" | "miii";
@@ -125,19 +129,19 @@ export interface WorkItem {
 export const selectedWork: WorkItem[] = [
   {
     id: "juno",
-    outcome: "Support cases solved 35% faster.",
+    outcome: "The team solves support cases 35% faster.",
     tags: ["Security", "Cost", "Enterprise trust"],
-    lead: "Hardened for SOC2 / GDPR enterprise customers, with ~45% less AI workload per question.",
+    lead: "I made it secure for SOC2 / GDPR enterprise customers. Each question uses ~45% less AI work.",
     index: "01",
     org: "JupiterOne · 2025–26",
     title: "Juno",
-    kicker: "Enterprise AI security assistant",
+    kicker: "AI security assistant for enterprises",
     summary:
-      "An AI assistant that answers big companies' questions about their own security, live, as they type. Answers stream in word by word with live tables of their systems.",
+      "An AI assistant that answers questions from large companies about their own security. The answers appear word by word, with live tables of their systems.",
     points: [
-      "Streaming answers + live data tables on AWS Bedrock",
-      "Hardened against the OWASP LLM Top 10 in a SOC2 / GDPR product",
-      "~45% less AI workload per question with caching and summaries",
+      "Streaming answers and live data tables on AWS Bedrock",
+      "Protection against the OWASP LLM Top 10 in a SOC2 / GDPR product",
+      "~45% less AI work per question, with caching and summaries",
     ],
     stack: ["React", "TypeScript", "AWS Bedrock", "SSE", "RAG"],
     href: "https://www.jupiterone.com/",
@@ -146,19 +150,19 @@ export const selectedWork: WorkItem[] = [
   },
   {
     id: "leaps",
-    outcome: "40,000 users, then acquired.",
+    outcome: "40,000 users. Then I sold it.",
     tags: ["Trust", "Scale"],
-    lead: "AI built to never invent experience, trusted by 40K+ users in 25 countries, then acquired.",
+    lead: "Its AI does not invent experience. 40K+ users in 25 countries trusted it. Then I sold the company.",
     index: "02",
     org: "Remote Leaps · founded & sold",
     title: "Remote Leaps",
-    kicker: "AI résumé SaaS, built and acquired",
+    kicker: "AI résumé SaaS that I built and sold",
     summary:
-      "I started an AI résumé product, designed it, built it, and grew it to 40,000+ users in 25 countries before selling it. Its AI was built never to invent experience.",
+      "I started an AI résumé product. I designed it, built it and grew it to 40,000+ users in 25 countries. Then I sold it. Its AI does not invent experience.",
     points: [
-      "40K+ users across 25 countries",
-      "Scoring model lifted interview rates 35%",
-      "Led a 4-person team: roadmap, architecture, hiring",
+      "40K+ users in 25 countries",
+      "A scoring model increased interview rates by 35%",
+      "I led a team of 4: roadmap, architecture and hiring",
     ],
     stack: ["Next.js", "Fine-tuned scoring", "Constrained decoding"],
     href: "#experience",
@@ -167,19 +171,19 @@ export const selectedWork: WorkItem[] = [
   },
   {
     id: "miii",
-    outcome: "An agent that fixes its own mistakes.",
+    outcome: "An agent that corrects its own errors.",
     tags: ["Reliability"],
-    lead: "An agent that tests its own work and rolls back anything that breaks.",
+    lead: "The agent tests its own work. It reverses each change that causes a failure.",
     index: "03",
     org: "Open source · 56 releases",
     title: "miii-cli",
     kicker: "Open-source coding agent",
     summary:
-      "Describe a change; it plans it, writes the code, runs your tests and keeps going until they pass, rolling back anything that breaks. Works with any model, even local ones.",
+      "You describe a change. The agent plans it, writes the code and runs your tests. It continues until the tests pass. It works with any model, also local models.",
     points: [
-      "14+ AI providers, cloud or fully local",
-      "Runs tests until green, with automatic rollback",
-      "Checkpoints every turn; every risky step asks first",
+      "14+ AI providers, in the cloud or local",
+      "Runs the tests until they pass, with automatic rollback",
+      "Saves a checkpoint each turn. Asks before each risky step.",
     ],
     stack: ["TypeScript", "Node", "Ink", "MCP"],
     href: "/work/miii-cli",
@@ -190,12 +194,13 @@ export const selectedWork: WorkItem[] = [
 
 /** One-line impact per role, keyed by `career[].org` in lib/content.ts. */
 export const roleImpact: Record<string, string> = {
-  Commotion: "Full-stack AI and security for SaaS products. Led the sign-in and permissions overhaul.",
-  JupiterOne: "Designed and built Juno, the company's enterprise AI assistant. Support cases solved 35% faster.",
-  "Remote Leaps": "Founded an AI résumé SaaS, grew it to 40K+ users, and sold it.",
-  "Virtual Internships": "Led a TypeScript migration across 20+ services: 40% fewer incidents.",
-  "Rapid Innovation": "Built a full NFT marketplace and mentored 5 junior engineers.",
-  "KGN Technologies · TopDoc AI": "Accessible frontends for a state platform and dental software (+28% engagement).",
+  Freelance: "Full time. I build AI features and make AI apps secure for clients worldwide.",
+  Commotion: "Full-stack AI and security for SaaS products. I led the rebuild of sign-in and permissions.",
+  JupiterOne: "I designed and built Juno, the AI assistant of the company. The team solves support cases 35% faster.",
+  "Remote Leaps": "I founded an AI résumé SaaS, grew it to 40K+ users and sold it.",
+  "Virtual Internships": "I led a TypeScript migration across 20+ services. Incidents decreased by 40%.",
+  "Rapid Innovation": "I built a full NFT marketplace and mentored 5 junior engineers.",
+  "KGN Technologies · TopDoc AI": "Accessible frontends for a state platform and for dental software. Engagement increased by 28%.",
 };
 
 export type SkillIcon = "rag" | "agents" | "evals" | "security" | "stream" | "three";
@@ -211,13 +216,13 @@ export const skills: Skill[] = [
   {
     icon: "rag",
     title: "LLMs & RAG",
-    body: "Assistants that answer from your own docs and data, with sources, not guesses.",
+    body: "Assistants that answer from your documents and data. They show sources and do not guess.",
     span: "wide",
   },
   {
     icon: "agents",
     title: "AI Agents",
-    body: "Multi-step agents that plan, call tools and check their own work.",
+    body: "Agents that plan many steps, use tools and check their own work.",
     span: "narrow",
   },
   {
@@ -229,13 +234,13 @@ export const skills: Skill[] = [
   {
     icon: "security",
     title: "AI Security",
-    body: "Prompt injection and data-leak reviews mapped to the OWASP LLM Top 10.",
+    body: "Reviews for prompt injection and data leaks, mapped to the OWASP LLM Top 10.",
     span: "wide",
   },
   {
     icon: "stream",
     title: "Streaming UIs",
-    body: "React and Next.js interfaces where answers stream in word by word, with live tables and no spinners.",
+    body: "React and Next.js interfaces that show answers word by word, with live tables and no spinners.",
     span: "wide",
   },
 ];
@@ -256,7 +261,7 @@ export const lab: LabItem[] = [
     slug: "miii-cli",
     name: "miii-cli",
     tag: "TypeScript · 56 releases",
-    line: "A free coding agent that works with any model, including local ones.",
+    line: "A free coding agent. It works with any model, also local models.",
     preview: "terminal",
     external: { label: "miii.in", href: "https://miii.in/" },
   },
@@ -264,7 +269,7 @@ export const lab: LabItem[] = [
     slug: "mii-ai-security",
     name: "mii-ai-security",
     tag: "58 guides · OWASP / MITRE",
-    line: "A security playbook for teams shipping LLM apps, mapped to OWASP LLM Top 10 and MITRE.",
+    line: "A security playbook for teams that ship LLM apps. It maps to the OWASP LLM Top 10 and MITRE.",
     preview: "grid",
     external: { label: "GitHub", href: "https://github.com/maruakshay/mii-ai-security" },
   },
@@ -272,7 +277,7 @@ export const lab: LabItem[] = [
     slug: "neuroatlas",
     name: "NeuroAtlas",
     tag: "3D · 5 scales · 15 disorders",
-    line: "Zoom from the whole brain to one nerve cell, and see what a disease changes at every level.",
+    line: "Zoom from the full brain to one nerve cell. See what a disease changes at each level.",
     preview: "neuron",
     external: { label: "Live", href: "https://neuroatlas-topaz.vercel.app" },
   },
@@ -280,7 +285,7 @@ export const lab: LabItem[] = [
     slug: "eye-anatomy",
     name: "Eye Atlas",
     tag: "3D · ~248 KB",
-    line: "A medically accurate 3D eye for patient education, generated in code instead of shipped as a 30 MB model.",
+    line: "A medically accurate 3D eye for patient education. Code makes the eye, so there is no 30 MB model file.",
     preview: "eye",
     external: { label: "Live", href: "https://eye-anatomy-delta.vercel.app" },
   },
@@ -305,23 +310,23 @@ export const reels: Record<"lifts", Reel[]> = {
 /** Creator: the awareness side, ~40% of the site. First-person, numbers from lib/instagram.ts only. */
 export const beyondWork = {
   label: "Creator · @akshaay.lifts",
-  title: ["Off the keyboard,", "I make content people feel."],
+  title: ["Away from work,", "I make content that people feel."],
   intro:
-    "On Instagram I share what I live every day: cerebral palsy, stammering, and training anyway. The aim is simple: more people understanding it, and more people with it feeling seen.",
+    "On Instagram I share my daily life: cerebral palsy, stammering and training. I want more people to understand these conditions. I want people who have them to feel seen.",
   pillars: [
     {
       t: "Cerebral palsy",
-      d: "What living with unilateral CP is really like, and how I adapt training, work and daily life around it.",
+      d: "I show what life with unilateral CP is like. I show how I adapt my training, work and daily life.",
       href: "/cerebral-palsy",
       cta: "Read the CP guide",
     },
     {
       t: "Stammering",
-      d: "Talking openly about stammering, so it stops being something people hide or feel ashamed of.",
+      d: "I talk openly about stammering, so that people do not hide it or feel shame.",
     },
     {
       t: "Fitness",
-      d: "Getting stronger with a body that works differently. The honest, unglamorous days included.",
+      d: "I get stronger with a body that works differently. I show the hard days too.",
     },
   ] as { t: string; d: string; href?: string; cta?: string }[],
 };

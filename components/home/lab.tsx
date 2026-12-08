@@ -82,8 +82,8 @@ export function Lab({
   const solo = items.length + (extra ? 1 : 0) === 1;
   return (
     <section aria-labelledby="lab-title" className="border-t border-rule">
-      <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-10">
-        <Reveal className="mb-12 flex flex-col gap-4 sm:mb-16 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mx-auto max-w-7xl px-6 py-28 sm:px-8 sm:py-40 lg:py-48 lg:px-10">
+        <Reveal className="mb-14 flex flex-col gap-5 sm:mb-20 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="label">{label}</p>
             <h2 id="lab-title" className="mt-4 text-[clamp(2.4rem,6vw,4.5rem)] leading-[0.95]">
@@ -93,7 +93,7 @@ export function Lab({
           <p className="max-w-[36ch] text-ink-muted">{aside}</p>
         </Reveal>
 
-        <ul className={`grid grid-cols-1 gap-3 lg:gap-4 ${solo ? "" : "sm:grid-cols-2"}`}>
+        <ul className={`grid grid-cols-1 gap-4 lg:gap-6 ${solo ? "" : "sm:grid-cols-2"}`}>
           {items.map((l, i) => (
             <Reveal
               as="li"
@@ -104,7 +104,7 @@ export function Lab({
               <div className="h-40 border-b border-rule bg-[radial-gradient(ellipse_at_50%_100%,rgba(242,236,226,0.05),transparent_70%)] sm:h-44">
                 <Preview kind={l.preview} />
               </div>
-              <div className="flex flex-1 flex-col p-6 sm:p-7">
+              <div className="flex flex-1 flex-col p-7 sm:p-9">
                 <div className="flex items-baseline justify-between gap-4">
                   <h3 className="text-[1.6rem] leading-tight tracking-[-0.03em]">
                     <Link href={`/work/${l.slug}`} className="after:absolute after:inset-0 after:content-['']">

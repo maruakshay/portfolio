@@ -33,7 +33,7 @@ function WorkCard({ item, flip }: { item: WorkItem; flip: boolean }) {
       onBlur={() => setHover(false)}
       className="group grid overflow-hidden rounded-xl border border-rule bg-canvas-deep transition-colors duration-300 hover:border-ink/25 lg:grid-cols-2"
     >
-      <div className={`flex flex-col p-6 sm:p-8 lg:p-10 ${flip ? "lg:order-2" : ""}`}>
+      <div className={`flex flex-col p-7 sm:p-10 lg:p-10 ${flip ? "lg:order-2" : ""}`}>
         <div className="flex items-center justify-between gap-4">
           <span className="label">{item.org}</span>
           <span className="font-mono text-[0.75rem] text-ink-faint">{item.index}</span>
@@ -102,8 +102,8 @@ function WorkCard({ item, flip }: { item: WorkItem; flip: boolean }) {
 
 export function Work() {
   return (
-    <section id="work" aria-labelledby="work-title" className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-10">
-      <Reveal className="mb-12 flex flex-col gap-4 sm:mb-16 sm:flex-row sm:items-end sm:justify-between">
+    <section id="work" aria-labelledby="work-title" className="mx-auto max-w-7xl px-6 py-28 sm:px-8 sm:py-40 lg:py-48 lg:px-10">
+      <Reveal className="mb-14 flex flex-col gap-5 sm:mb-20 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="label">Selected work</p>
           <h2 id="work-title" className="mt-4 text-[clamp(2.4rem,6vw,4.5rem)] leading-[0.95]">
@@ -111,10 +111,10 @@ export function Work() {
           </h2>
         </div>
         <p className="max-w-[36ch] text-ink-muted">
-          Three AI products in front of real users, each hardened for security, cost and trust.
+          Three AI products with real users, each built to be secure, affordable to run and reliable.
         </p>
       </Reveal>
-      <div className="space-y-6 sm:space-y-8">
+      <div className="space-y-8 sm:space-y-12">
         {selectedWork.map((w, i) => (
           <Reveal key={w.id}>
             <WorkCard item={w} flip={i % 2 === 1} />

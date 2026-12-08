@@ -2,18 +2,17 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { beyondWork } from "@/lib/home";
 import { instagram, instagramStats } from "@/lib/instagram";
-import { ReelCard } from "@/components/reel-card";
 import { Reveal } from "./motion";
 import { SectionHead } from "./section-head";
 
 const card =
   "flex flex-col justify-between rounded-xl border border-rule bg-canvas-deep p-6 transition-colors duration-300 hover:border-ink/25 sm:p-7";
 
-/** The creator half of the site: stats, pinned reels, topics, and where to go next. */
+/** The creator half of the site: stats, topics, and where to go next. */
 export function BeyondWork() {
   return (
     <section id="creator" aria-labelledby="creator-title" className="scroll-mt-16 border-t border-rule">
-      <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-10">
+      <div className="mx-auto max-w-7xl px-6 py-28 sm:px-8 sm:py-40 lg:py-48 lg:px-10">
         <SectionHead
           id="creator-title"
           label={beyondWork.label}
@@ -26,7 +25,7 @@ export function BeyondWork() {
         />
 
         {instagramStats.length > 0 && (
-          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:gap-4">
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:gap-4">
             {instagramStats.map((s, i) => (
               <Reveal as="li" key={s.label} delay={i * 0.05} className={`${card} min-h-[150px]`}>
                 <span className="text-[clamp(2.6rem,6vw,4.5rem)] font-medium leading-none tracking-[-0.05em] text-ink">
@@ -43,14 +42,6 @@ export function BeyondWork() {
             </Reveal>
           </ul>
         )}
-
-        <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3 lg:mt-4 lg:gap-4">
-          {instagram.recent.map((r, i) => (
-            <Reveal as="li" key={r.reel} delay={i * 0.05}>
-              <ReelCard r={r} i={i} />
-            </Reveal>
-          ))}
-        </ul>
 
         <ul className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-3 lg:mt-4 lg:gap-4">
           {beyondWork.pillars.map((p, i) => (
@@ -79,7 +70,7 @@ export function BeyondWork() {
             rel="noopener noreferrer"
             className="group inline-flex items-center gap-3 text-[clamp(1.4rem,2.6vw,2rem)] font-medium tracking-[-0.04em] text-ink"
           >
-            Follow along at {instagram.handle}
+            Follow me at {instagram.handle}
             <ArrowUpRight
               aria-hidden
               className="size-6 text-ink-faint transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ink"

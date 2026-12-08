@@ -101,7 +101,7 @@ export const experiences: Spot[] = [
   exp(
     "Commotion",
     { color: "#e9a3b5", accent: "#a3164a", style: "glass", floors: 10, era: 6 },
-    "Now at Commotion, he does full-stack AI and security, and led the sign-in and permissions overhaul.",
+    "At Commotion, he did full-stack AI and security, and led the sign-in and permissions overhaul.",
   ),
 ];
 

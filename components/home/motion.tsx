@@ -86,14 +86,12 @@ export function CountUp({ to, duration = 1.4 }: { to: number; duration?: number 
   const reduce = useReducedMotion();
   const armed = useRef(false);
 
-  // Arm on mount only when below the fold, so the reset to 0 is never seen.
+  // Arm on mount only when below the fold. The final value stays in place until
+  // the counter is on screen, so a counter that never animates never shows 0.
   useEffect(() => {
     const el = ref.current;
     if (reduce || !el) return;
-    if (el.getBoundingClientRect().top > window.innerHeight) {
-      armed.current = true;
-      el.textContent = "0";
-    }
+    if (el.getBoundingClientRect().top > window.innerHeight) armed.current = true;
   }, [reduce]);
 
   useEffect(() => {

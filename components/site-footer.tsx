@@ -35,6 +35,11 @@ export function SiteFooter() {
         </div>
         <ul className="flex flex-wrap gap-x-6 gap-y-2">
           <li>
+            <a href="/checklist" className="link-underline text-ink-muted hover:text-ink">
+              AI production checklist
+            </a>
+          </li>
+          <li>
             <a href={`mailto:${profile.email}`} className="link-underline text-ink-muted hover:text-ink">
               Email
             </a>

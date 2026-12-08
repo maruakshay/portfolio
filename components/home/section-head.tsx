@@ -14,14 +14,14 @@ export function SectionHead({
   aside?: ReactNode;
 }) {
   return (
-    <Reveal className="mb-12 flex flex-col gap-4 sm:mb-16 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
+    <Reveal className="mb-14 flex flex-col gap-5 sm:mb-20 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
       <div>
         <p className="label">{label}</p>
-        <h2 id={id} className="mt-4 max-w-[20ch] text-[clamp(2.4rem,6vw,4.5rem)] leading-[0.95]">
+        <h2 id={id} className="display mt-4 max-w-[18ch] text-[clamp(2.8rem,7vw,5.5rem)]">
           {title}
         </h2>
       </div>
-      {aside && <p className="max-w-[36ch] shrink-0 text-ink-muted">{aside}</p>}
+      {aside && <p className="max-w-[36ch] shrink-0 leading-relaxed text-ink-muted">{aside}</p>}
     </Reveal>
   );
 }

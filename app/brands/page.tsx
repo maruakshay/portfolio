@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
-import { ReelCard } from "@/components/reel-card";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Reveal } from "@/components/home/motion";
@@ -13,7 +12,7 @@ import { instagram, instagramStats } from "@/lib/instagram";
 export const metadata: Metadata = {
   title: "Work with brands",
   description:
-    "Partner with Akshay Maru (@akshaay.lifts): a creator living with cerebral palsy and a stammer who trains anyway. 40K+ monthly views, an audience built on trust.",
+    "Work with Akshay Maru (@akshaay.lifts). He lives with cerebral palsy and a stammer, and he trains. 102K views each month, from an audience that trusts him.",
   alternates: { canonical: "/brands" },
   openGraph: { url: "/brands", title: "Work with brands · Akshay Maru" },
 };
@@ -29,7 +28,7 @@ export default function BrandsPage() {
         {/* Hero */}
         <section
           aria-labelledby="brands-title"
-          className="mx-auto max-w-7xl px-4 pb-20 pt-32 sm:px-6 sm:pt-40 lg:px-10"
+          className="mx-auto max-w-7xl px-6 pb-20 pt-32 sm:px-6 sm:pt-40 lg:px-10"
         >
           <Reveal>
             <p className="label">
@@ -68,7 +67,7 @@ export default function BrandsPage() {
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-2 text-ink-muted transition-colors hover:text-ink"
               >
-                See the content
+                See my Instagram
                 <ArrowUpRight
                   aria-hidden
                   className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -80,12 +79,12 @@ export default function BrandsPage() {
 
         {/* Numbers + content */}
         <section
-          aria-label="Numbers and content"
+          aria-label="Numbers"
           className="border-t border-rule"
         >
-          <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-10">
+          <div className="mx-auto max-w-7xl px-6 py-24 sm:px-8 lg:px-10">
             {instagramStats.length > 0 && (
-              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:gap-4">
+              <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-4">
                 {instagramStats.map((s, i) => (
                   <Reveal
                     as="li"
@@ -102,7 +101,7 @@ export default function BrandsPage() {
               </ul>
             )}
 
-            <Reveal className={`${card} mt-3 lg:mt-4`}>
+            <Reveal className={`${card} mt-4 lg:mt-6`}>
               <span className="label">What I talk about</span>
               <span className="mt-6 flex flex-wrap gap-2">
                 {beyondWork.pillars.map((p) => (
@@ -116,14 +115,6 @@ export default function BrandsPage() {
               </span>
             </Reveal>
 
-            <p className="label mt-14">Recent content</p>
-            <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3 lg:gap-4">
-              {instagram.recent.map((r, i) => (
-                <Reveal as="li" key={r.reel} delay={i * 0.05}>
-                  <ReelCard r={r} i={i} />
-                </Reveal>
-              ))}
-            </ul>
           </div>
         </section>
 
@@ -132,7 +123,7 @@ export default function BrandsPage() {
           aria-labelledby="why-me-title"
           className="border-t border-rule"
         >
-          <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-10">
+          <div className="mx-auto max-w-7xl px-6 py-28 sm:px-8 sm:py-40 lg:py-48 lg:px-10">
             <SectionHead
               id="why-me-title"
               label="Why partner with me"
@@ -172,7 +163,7 @@ export default function BrandsPage() {
           aria-labelledby="offers-title"
           className="border-t border-rule"
         >
-          <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-10">
+          <div className="mx-auto max-w-7xl px-6 py-28 sm:px-8 sm:py-40 lg:py-48 lg:px-10">
             <SectionHead
               id="offers-title"
               label="What I offer"
@@ -181,9 +172,9 @@ export default function BrandsPage() {
                   Ways we can <em>work together.</em>
                 </>
               }
-              aside="Pick one, or mix. Rates depend on scope and usage rights, so tell me what you have in mind."
+              aside="Select one option or more. The rate depends on the scope and the usage rights. Tell me your plan."
             />
-            <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
               {offers.map((o, i) => (
                 <Reveal
                   as="li"
@@ -205,7 +196,7 @@ export default function BrandsPage() {
 
         {/* Brand fit */}
         <section aria-labelledby="fit-title" className="border-t border-rule">
-          <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-10">
+          <div className="mx-auto max-w-7xl px-6 py-28 sm:px-8 sm:py-40 lg:py-48 lg:px-10">
             <SectionHead
               id="fit-title"
               label="Good fit for"
@@ -232,17 +223,17 @@ export default function BrandsPage() {
 
         {/* CTA */}
         <section aria-labelledby="brands-cta" className="border-t border-rule">
-          <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-10">
+          <div className="mx-auto max-w-7xl px-6 py-28 sm:px-8 sm:py-40 lg:py-48 lg:px-10">
             <Reveal>
               <h2
                 id="brands-cta"
                 className="max-w-[18ch] text-[clamp(2.4rem,6vw,4.5rem)] leading-[0.95]"
               >
-                Let&apos;s make something <em>people believe.</em>
+                Make content that <em>people believe.</em>
               </h2>
               <p className="mt-6 max-w-[48ch] text-ink-muted">
-                Send your brand, product and what you have in mind. I reply
-                within two days.
+                Send me your brand, your product and your plan. I reply in two
+                days.
               </p>
               <a
                 href={brandHref()}

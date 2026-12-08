@@ -4,7 +4,7 @@ import { Reveal } from "./motion";
 /** Right after the hero: trust first, then deep understanding of the client's customers. */
 export function Approach() {
   return (
-    <section aria-labelledby="approach-title" className="mx-auto max-w-7xl px-4 pt-24 sm:px-6 sm:pt-32 lg:px-10">
+    <section aria-labelledby="approach-title" className="mx-auto max-w-7xl px-6 pt-24 sm:px-6 sm:pt-32 lg:px-10">
       <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
         <Reveal>
           <p className="label">{approach.label}</p>

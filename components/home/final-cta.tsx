@@ -16,27 +16,27 @@ export function FinalCta() {
   const external = callHref().startsWith("http");
   return (
     <footer id="contact" className="border-t border-rule">
-      <div className="mx-auto max-w-7xl px-4 pb-10 pt-24 sm:px-6 sm:pt-36 lg:px-10">
+      <div className="mx-auto max-w-7xl px-6 pb-10 pt-24 sm:px-6 sm:pt-44 lg:px-10">
         <Reveal>
           <p className="label flex items-center gap-2.5">
             <span className="live-dot" aria-hidden />
             {profile.availability}
           </p>
-          <h2 className="mt-6 max-w-[16ch] text-[clamp(2.75rem,8vw,6.5rem)] leading-[0.95]">
-            Ready to make your AI app <em>production-ready?</em>
+          <h2 className="display mt-6 max-w-[14ch] text-[clamp(3.5rem,11vw,9rem)]">
+            Feature or security? <em>Ask me.</em>
           </h2>
           <p className="mt-6 max-w-[52ch] text-[1.1rem] text-ink-muted">
-            Book a free 20-min call. You&apos;ll leave with the top 3 risks I&apos;d fix first, whether we work together or
-            not.
+            Book a free 20-minute call. You will leave knowing what to build, what to fix first and what to leave
+            alone, whether we work together or not.
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-3">
             <a
               href={callHref()}
               target={external ? "_blank" : undefined}
               rel="noopener noreferrer"
-              className="btn-primary"
+              className="btn-notch"
             >
-              Book a free 20-min call
+              Book a free 20-minute call
               <ArrowUpRight className="size-4" aria-hidden />
             </a>
             <a href={`mailto:${profile.email}`} className="btn-ghost">
@@ -47,7 +47,7 @@ export function FinalCta() {
             </Link>
           </div>
           <p className="mt-8 text-ink-muted">
-            A brand that wants to work with me as a creator?{" "}
+            Are you a brand that wants to work with me as a creator?{" "}
             <Link href="/brands" className="link-underline text-ink">
               See the media kit
             </Link>{" "}
@@ -63,7 +63,7 @@ export function FinalCta() {
           <p className="label mt-20">What happens on the call</p>
           <ol className="mt-6 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-rule bg-rule md:grid-cols-3">
             {callSteps.map((s) => (
-              <li key={s.n} className="bg-canvas p-6 sm:p-8">
+              <li key={s.n} className="bg-canvas p-7 sm:p-10">
                 <span className="font-mono text-[0.75rem] text-ink-faint">{s.n}</span>
                 <p className="mt-4 text-[1.35rem] font-medium leading-tight tracking-[-0.03em] text-ink">{s.t}</p>
                 <p className="mt-2 text-[0.95rem] leading-snug text-ink-muted">{s.d}</p>
@@ -81,6 +81,11 @@ export function FinalCta() {
             <li>
               <Link href="/lab" className="link-underline text-[0.9rem] text-ink-muted hover:text-ink">
                 Lab: 3D projects &amp; a 3D town →
+              </Link>
+            </li>
+            <li>
+              <Link href="/checklist" className="link-underline text-[0.9rem] text-ink-muted hover:text-ink">
+                AI production checklist →
               </Link>
             </li>
             <li>

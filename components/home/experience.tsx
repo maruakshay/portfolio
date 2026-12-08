@@ -22,15 +22,16 @@ export function Experience() {
 
   return (
     <section id="experience" aria-labelledby="exp-title" className="border-t border-rule">
-      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-24 sm:px-6 sm:py-32 lg:grid-cols-[1fr_1.6fr] lg:gap-20 lg:px-10">
+      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-28 sm:px-8 sm:py-40 lg:py-48 lg:grid-cols-[1fr_1.6fr] lg:gap-20 lg:px-10">
         <Reveal className="lg:sticky lg:top-28 lg:self-start">
           <p className="label">Experience</p>
           <h2 id="exp-title" className="mt-4 text-[clamp(2.4rem,6vw,4.5rem)] leading-[0.95]">
             Seven years, <em>one exit.</em>
           </h2>
           <p className="mt-6 max-w-[38ch] text-ink-muted">
-            From frontends to founding an AI company and selling it, then enterprise AI at a security company. I&apos;ve
-            led and mentored teams of 4 to 5 engineers. Today I help teams ship AI their customers can trust.
+            I started in frontend, founded an AI company and sold it, then built enterprise AI at a security company.
+            Along the way I led and mentored teams of 4 to 5 engineers. Now I freelance full time, helping teams ship AI
+            their customers trust.
           </p>
         </Reveal>
 

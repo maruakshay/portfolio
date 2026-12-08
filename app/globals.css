@@ -26,9 +26,16 @@
   --color-cyan: #f6b38f;
   --color-hot: #ff6b6b;
 
+  /* Poster accents (2026-12 sales revamp): violet blocks + acid green, used in
+     the SPIN fit check and hero objects. Orange stays the CTA colour. */
+  --color-violet: #6e56ff;
+  --color-acid: #1fd861;
+  --color-cream: #f6f0e1;
+
   /* Type */
   --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-serif), Georgia, serif;
+  --font-poster: var(--font-poster), "Arial Narrow", Impact, sans-serif;
   --font-body: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, "SFMono-Regular", monospace;
 
@@ -476,4 +483,102 @@
 @media (prefers-reduced-motion: reduce) {
   .reel-progress { animation: none; transform: scaleX(1); }
   .reel-caret { animation: none; }
+}
+
+/* ── 2026-12 sales revamp: poster type, notch button, floating objects ── */
+
+/* Heavy condensed display, for the big lines. <em> inside turns orange in the
+   same face instead of switching to the serif. */
+.display {
+  font-family: var(--font-poster);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+}
+.display em,
+.display .hl {
+  font-family: inherit;
+  font-weight: inherit;
+  font-style: normal;
+  letter-spacing: inherit;
+  color: var(--color-volt);
+}
+
+/* Dark pill with an orange corner notch, the primary "do this next" button. */
+.btn-notch {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 56px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #2a2a2f, #151518);
+  box-shadow:
+    0 0 0 1px rgba(242, 236, 226, 0.14),
+    0 0 0 5px rgba(242, 236, 226, 0.04),
+    0 18px 40px -16px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: var(--color-ink);
+  padding: 0.9rem 3.4rem 0.9rem 1.75rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: transform 180ms var(--ease-out-quart), box-shadow 180ms var(--ease-out-quart);
+}
+.btn-notch::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: 6px;
+  top: 6px;
+  bottom: 6px;
+  width: 2.4rem;
+  border-radius: 4px 10px 10px 4px;
+  background: linear-gradient(135deg, #ff8a3d, var(--color-volt) 55%, var(--color-volt-deep));
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  transition: width 260ms var(--ease-out-quart);
+}
+.btn-notch:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 0 1px rgba(255, 90, 31, 0.5),
+    0 0 0 5px rgba(255, 90, 31, 0.08),
+    0 22px 44px -16px rgba(255, 90, 31, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.btn-notch:hover::after {
+  width: 3rem;
+}
+.btn-notch:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Gentle bob for the hero objects. */
+.float-y {
+  animation: float-y 6s ease-in-out infinite;
+}
+@keyframes float-y {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -12px; }
+}
+.toggle-knob {
+  animation: toggle-knob 4s var(--ease-spring) 1.2s infinite;
+}
+@keyframes toggle-knob {
+  0%, 40% { transform: translateX(-0.62em); }
+  50%, 90% { transform: translateX(0); }
+  100% { transform: translateX(-0.62em); }
+}
+
+/* Implication bars: violet into acid green, fading to nothing on the left. */
+.spin-bar {
+  background: linear-gradient(90deg, rgba(110, 86, 255, 0) 0%, rgba(110, 86, 255, 0.85) 45%, var(--color-violet) 70%, var(--color-acid) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-y, .toggle-knob { animation: none; }
 }

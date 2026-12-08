@@ -9,7 +9,7 @@ export const profile = {
   statementLead:
     "I don't build demos. I build AI your customers rely on for years.",
   statementRest:
-    "End to end: the streaming interface and the model behind it. Right now, full-stack AI and security for SaaS products at Commotion. Before that, an enterprise AI assistant on AWS Bedrock at JupiterOne, and an AI SaaS I founded, grew past 40,000 users, and sold. Alongside it, local-first AI tooling I maintain in the open.",
+    "End to end: the streaming interface and the model behind it. Now I freelance full time. Before that, full-stack AI and security for SaaS products at Commotion, an enterprise AI assistant on AWS Bedrock at JupiterOne, and an AI SaaS I founded, grew past 40,000 users, and sold. Alongside it, local-first AI tooling I maintain in the open.",
   location: "India",
   availability: "Open for freelance projects · remote, worldwide",
   email: "maruakshay4@gmail.com",
@@ -21,11 +21,22 @@ export const profile = {
   // Paste a Cal.com / Calendly link here and every "Book a call" button
   // switches from a pre-written email to the scheduler.
   booking: "https://calendar.app.google/XVvjoayuq9H6iPxZA",
+  /** Face photo in /public, e.g. "/akshay.jpg". Empty = hidden. */
+  photo: "/akshay.jpg",
 };
 
 /** Every "Book a call" CTA points here: the scheduler if set, else a ready email. */
 export function callHref(context?: string) {
-  if (profile.booking) return profile.booking;
+  if (profile.booking) {
+    // Cal.com prefills the booking note from ?notes=, so the fit-check answers
+    // reach the call. Google Calendar booking pages have no such field.
+    if (context && /(^|\.)cal\.com\//.test(profile.booking.replace(/^https?:\/\//, ""))) {
+      const url = new URL(profile.booking);
+      url.searchParams.set("notes", context);
+      return url.toString();
+    }
+    return profile.booking;
+  }
   const subject = "Freelance project: 20-minute intro call";
   const body = [
     "Hi Akshay,",
@@ -152,11 +163,11 @@ export interface LedgerEntry {
 export const ledger: LedgerEntry[] = [
   {
     kind: "role",
-    meta: "2026 — NOW",
+    meta: "2026",
     title: "Commotion",
     sub: "Senior Full-Stack AI Engineer",
     blurb:
-      "I help software companies keep their products and customers safe. I made the app measurably faster, and led the rebuild of how people sign in and what each kind of user is allowed to see.",
+      "I helped software companies keep their products and customers safe. I made the app measurably faster, and led the rebuild of how people sign in and what each kind of user is allowed to see.",
     href: "https://gocommotion.com/",
     hrefLabel: "gocommotion.com",
     stack: "Full-stack · AI · authentication & authorization · performance",
@@ -487,15 +498,25 @@ export interface CareerEntry {
 
 export const career: CareerEntry[] = [
   {
-    years: "Sep 2026 — now",
+    years: "2026 — now",
+    org: "Freelance",
+    place: "India · remote, worldwide",
+    title: "Freelance AI Engineer · full time",
+    points: [
+      "I build AI features for clients: assistants, RAG on their documents, agents and streaming interfaces.",
+      "I make AI apps more secure, cheaper and more reliable: audits, hardening and monitoring.",
+    ],
+  },
+  {
+    years: "2026",
     org: "Commotion",
     place: "India · remote",
     title: "Senior Full-Stack AI Engineer",
     points: [
-      "Helping SaaS products strengthen their cybersecurity.",
-      "Revamped the app with graded, measurable performance improvements.",
+      "I helped SaaS products make their cybersecurity stronger.",
+      "I rebuilt the app and measured each performance improvement.",
     ],
-    lead: "Managed the multi-authentication overhaul and updated authorization for every sub-consumer of the app.",
+    lead: "I managed the rebuild of multi-authentication. I updated the authorization for each sub-consumer of the app.",
   },
   {
     years: "2025 — 2026",
@@ -503,11 +524,11 @@ export const career: CareerEntry[] = [
     place: "London, UK · remote",
     title: "Senior LLM Engineer / AI Systems Architect",
     points: [
-      "Designed and built Juno end to end, an AI assistant for enterprise security teams: answers stream in word by word, with live tables of their systems (React, TypeScript, AWS Bedrock).",
-      "Added safety rules so the assistant can't be tricked into leaking data, in a SOC2 / GDPR regulated product (OWASP LLM Top 10, RAG hardening).",
-      "Set up automatic quality checks on AI answers, and cut the AI's workload ~45% with caching and summaries (RAGAS, Braintrust).",
+      "I designed and built Juno, an AI assistant for enterprise security teams. Answers appear word by word, with live tables of their systems (React, TypeScript, AWS Bedrock).",
+      "I added safety rules, so that nobody can trick the assistant into a data leak. SOC2 and GDPR apply to the product (OWASP LLM Top 10, RAG hardening).",
+      "I added automatic quality checks on AI answers. Caching and summaries decreased the AI workload by ~45% (RAGAS, Braintrust).",
     ],
-    lead: "Set how the frontend is structured and reviewed, and mentored the team on running AI in production.",
+    lead: "I set the structure and the review process of the frontend. I mentored the team on AI in production.",
   },
   {
     years: "2023 — 2025",
@@ -515,10 +536,10 @@ export const career: CareerEntry[] = [
     place: "India · remote",
     title: "Founder & Senior AI Product Engineer · acquired",
     points: [
-      "Grew an AI resume SaaS to 40K+ users across 25 countries, then sold it.",
-      "Built AI writing that sticks to the user's real experience, plus a scoring model that lifted interview rates 35%.",
+      "I grew an AI résumé SaaS to 40K+ users in 25 countries. Then I sold it.",
+      "I built AI writing that uses only the real experience of the user. I also built a scoring model that increased interview rates by 35%.",
     ],
-    lead: "Led a 4-person engineering team with full ownership of roadmap, architecture, and hiring.",
+    lead: "I led an engineering team of 4. I owned the roadmap, the architecture and hiring.",
   },
   {
     years: "2023",
@@ -526,25 +547,25 @@ export const career: CareerEntry[] = [
     place: "London, UK · remote",
     title: "Senior Software Developer",
     points: [
-      "Smarter search matching 25,000+ interns with 3,000+ companies: 25% more of them stayed.",
-      "A caching layer that cut wasted server requests by 37% (RTK Query).",
+      "Better search matched 25,000+ interns with 3,000+ companies. 25% more of them stayed.",
+      "A caching layer decreased wasted server requests by 37% (RTK Query).",
     ],
-    lead: "Led a TypeScript migration across 20+ services: 40% fewer incidents, and the team shipped twice as fast.",
+    lead: "I led a TypeScript migration across 20+ services. Incidents decreased by 40%, and the team shipped two times faster.",
   },
   {
     years: "2021 — 2023",
     org: "Rapid Innovation",
     place: "Noida, India",
     title: "Software Developer",
-    points: ["Built a full NFT marketplace and cut users' transaction fees ~15% (MetaMask, Solidity)."],
-    lead: "Mentored 5 junior engineers on API design, testing, and deployment.",
+    points: ["I built a full NFT marketplace. It decreased the transaction fees of users by ~15% (MetaMask, Solidity)."],
+    lead: "I mentored 5 junior engineers on API design, testing and deployment.",
   },
   {
     years: "2020 — 2021",
     org: "KGN Technologies · TopDoc AI",
     place: "India",
     title: "Frontend Engineer · UI Developer",
-    points: ["Accessible, secure features for a state platform (20% fewer people leaving early) and a dental software UI (+28% engagement)."],
+    points: ["I built accessible, secure features for a state platform: 20% fewer people left early. I also built a dental software interface: engagement increased by 28%."],
   },
 ];
 

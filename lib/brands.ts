@@ -4,25 +4,25 @@ import { profile } from "./content";
 export const brandsHero = {
   label: "For brands",
   title: ["A real story,", "an audience that trusts it."],
-  sub: "I live with cerebral palsy and a stammer, and I train anyway. I share that honestly on Instagram, so people don't just watch, they relate. A brand that shows up here shows up inside a story people believe.",
+  sub: "I live with cerebral palsy and a stammer, and I train. I share this honestly on Instagram. People do not only watch. They see themselves in it. Here, your brand is part of a story that people believe.",
 };
 
 export const whyMe = [
   {
-    t: "Trust, not just reach",
-    d: "People follow for the honesty. A recommendation from me lands as advice from someone they know, not an ad.",
+    t: "Trust, not only reach",
+    d: "People follow me because I am honest. My recommendation feels like advice from a friend, not like an ad.",
   },
   {
-    t: "A niche few creators own",
-    d: "Disability, stammering and fitness in one voice. Your brand reaches people big fitness pages miss.",
+    t: "A niche that few creators have",
+    d: "Disability, stammering and fitness in one voice. Your brand reaches people that large fitness pages do not reach.",
   },
   {
-    t: "Inclusion people can see",
-    d: "Partnering here shows your product works for every body, not just the ones in typical ads.",
+    t: "Inclusion that people can see",
+    d: "This partnership shows that your product works for all bodies, not only the bodies in typical ads.",
   },
   {
-    t: "I make it myself",
-    d: "Idea, script, shoot and edit. One person, fast turnaround, and the content sounds like me, not a brief.",
+    t: "I make all of it",
+    d: "Idea, script, shoot and edit. One person, fast delivery, and the content sounds like me, not like a brief.",
   },
 ];
 
@@ -38,10 +38,10 @@ export const brandFits = [
 ];
 
 export const offers = [
-  { t: "Dedicated Reel", d: "A Reel built around your product, in my voice, woven into my training or story." },
-  { t: "Story mentions", d: "Quick, direct story sets with a link. Good for launches and offers." },
-  { t: "Honest review", d: "I use the product for real and share what works for a body like mine." },
-  { t: "Long-term partner", d: "Ongoing content over months. The most trust, because the audience sees me actually use it." },
+  { t: "Dedicated Reel", d: "A Reel about your product, in my voice, as part of my training or my story." },
+  { t: "Story mentions", d: "Short, direct story sets with a link. Good for launches and offers." },
+  { t: "Honest review", d: "I use the product in my real life. I tell people what works for a body like mine." },
+  { t: "Long-term partner", d: "Content for many months. This gives the most trust, because the audience sees me use the product." },
 ];
 
 export function brandHref() {

@@ -4,12 +4,14 @@
 // ─────────────────────────────────────────────────────────────────────────
 
 /** Small line under the hero CTAs, with a green dot. */
-export const availability = "Taking 2 new projects a month.";
+export const availability = "I work with a small number of clients at a time.";
 
 export interface Plan {
   name: string;
   /** Short meta line: timeline. */
   meta: string;
+  /** Price anchor, e.g. "From $2,500". Leave out to hide. */
+  price?: string;
   includes: string[];
   /** Optional "You get" deliverable line. */
   deliverable?: string;
@@ -19,41 +21,62 @@ export interface Plan {
 
 export const plans: Plan[] = [
   {
-    name: "Production Trust Audit",
-    meta: "~1 week · Fixed price",
+    name: "AI Feature Sprint",
+    price: "From $4k",
+    meta: "2–6 weeks · We set the scope on a call",
     includes: [
-      "Web app security review: auth, permissions, data exposure, secrets, rate limits",
-      "AI security review against the OWASP LLM Top 10 (prompt injection, data leakage, unsafe output)",
-      "AI cost analysis: caching, model choice, prompt size, wasted calls",
-      "Reliability & trust: hallucination guardrails, error handling, monitoring",
+      "AI assistants, RAG on your documents, agents or automation",
+      "Streaming interface in React / Next.js: answers appear word by word, with no spinners",
+      "Answers that come from your data, with sources, guardrails and evals",
+      "You know the cost per user before launch: caching and model routing",
+      "Security checks from the Trust Audit, from the first day",
     ],
-    deliverable:
-      "A scored report with your Trust Score, the top 10 fixes ranked by risk, and estimated monthly savings.",
-    cta: "Book the audit",
+    deliverable: "A working AI feature for real users, with the code, the documents and a handover.",
+    cta: "Plan my feature",
   },
   {
-    name: "Hardening Sprint",
-    meta: "2–4 weeks",
+    name: "Production Trust Audit",
+    price: "$1k–$3k",
+    meta: "~1 week · Fixed price",
     includes: [
-      "I fix the issues found in the audit, highest risk first",
-      "AI guardrails, output validation and fallbacks",
-      "Caching and model routing to cut AI cost",
-      "Logging and monitoring so failures never go silent",
-      "Ready for enterprise security questionnaires",
+      "Security review of the web app: auth, permissions, data exposure, secrets and rate limits",
+      "AI security review against the OWASP LLM Top 10: prompt injection, data leaks and unsafe output",
+      "AI cost review: caching, model choice, prompt size and wasted calls",
+      "Reliability and trust: guardrails against hallucination, error handling and monitoring",
     ],
-    cta: "Start with a call",
+    deliverable:
+      "A scored report with your Trust Score (0–100 across security, AI cost and reliability), the 10 most important fixes in order of risk, and the monthly savings I estimate. The audit fee counts toward Full-App Hardening.",
+    cta: "Book the audit",
     featured: true,
+  },
+  {
+    name: "Full-App Hardening",
+    price: "$10k",
+    meta: "4–6 weeks · Fixed price · Audit included",
+    includes: [
+      "The Trust Audit of the whole app is included. I fix each issue, highest risk first.",
+      "App security: auth, permissions, secrets, APIs, rate limits and data access",
+      "AI security against the OWASP LLM Top 10: prompt injection, data leaks and unsafe output",
+      "Guardrails, output validation and fallbacks for each AI feature",
+      "Lower AI cost: caching, model routing and smaller prompts",
+      "Logging, monitoring and alerts, so that you know about failures before your customers do",
+      "Automatic tests and evals in CI, so that the fixes stay fixed",
+      "Security documents for enterprise questionnaires (SOC2 / GDPR readiness)",
+    ],
+    deliverable:
+      "A secure, monitored app with a smaller AI bill. You get your Trust Score (0–100) before and after, all fixes in your code, a handover document and 2 weeks of support.",
+    cta: "Harden my app",
   },
   {
     name: "Production Partner (monthly)",
     meta: "Ongoing, monthly",
     includes: [
-      "Monitoring of security, cost and AI quality",
-      "Monthly cost and risk report",
-      "Help with customer security questionnaires",
-      "Priority fixes and updates",
+      "I monitor security, cost and AI quality",
+      "A monthly report on cost and risk",
+      "Help with the security questionnaires of your customers",
+      "Fast fixes and updates when you need them",
     ],
-    cta: "Talk about a retainer",
+    cta: "Discuss a monthly plan",
   },
 ];
 
@@ -82,12 +105,11 @@ export const realTestimonials = testimonials.filter((t) => isFilled(t.quote) && 
  * "Get the AI App Production Checklist" card, shown next to the security
  * playbook on the home page. Hidden until `endpoint` is set.
  *
- * TODO [CHECKLIST]: write the checklist itself (it can be distilled from the
- * mii-ai-security playbook), then set up delivery.
+ * The checklist itself: docs/ai-production-checklist.md (25 checks, from mii-ai-security).
  * TODO [FORM ENDPOINT]: paste a Formspree / ConvertKit / Resend URL. The form
  * POSTs JSON `{ email, source }` to it.
  */
 export const leadMagnet = {
   endpoint: "",
-  blurb: "[NUMBER] checks across security, AI cost and customer trust. The same list I use in my audits.",
+  blurb: "25 checks across security, AI cost and reliability, with a Trust Score from 0 to 100. Based on my open AI-security playbook.",
 };

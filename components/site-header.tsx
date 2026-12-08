@@ -8,9 +8,10 @@ import { callHref } from "@/lib/content";
 import { Wordmark } from "@/components/ornament";
 
 const NAV = [
+  { hash: "diagnose", label: "Fit check" },
   { hash: "work", label: "Work" },
-  { hash: "services", label: "Services" },
   { hash: "experience", label: "Experience" },
+  { hash: "services", label: "Services" },
   { hash: "creator", label: "Creator" },
 ];
 
@@ -47,7 +48,9 @@ export function SiteHeader() {
 
   const links = [
     ...NAV.map((n) => ({ href: home ? `#${n.hash}` : `/#${n.hash}`, label: n.label, page: false })),
-    ...PAGES.map((p) => ({ ...p, page: true })),
+    // On the home page the menu stays on the sale; the CP guide is linked from
+    // the Creator section and the footer. Other pages keep it in the menu.
+    ...(home ? [] : PAGES.map((p) => ({ ...p, page: true }))),
   ];
 
   return (

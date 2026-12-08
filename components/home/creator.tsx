@@ -42,7 +42,7 @@ export function Creator() {
 
   return (
     <section aria-labelledby="creator-title" className="border-t border-rule">
-      <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-10">
+      <div className="mx-auto max-w-7xl px-6 py-28 sm:px-8 sm:py-40 lg:py-48 lg:px-10">
         <Reveal>
           <a
             href={ch.href}
