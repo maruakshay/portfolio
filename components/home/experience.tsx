@@ -26,7 +26,7 @@ export function Experience() {
         <Reveal className="lg:sticky lg:top-28 lg:self-start">
           <p className="label">Experience</p>
           <h2 id="exp-title" className="mt-4 text-[clamp(2.4rem,6vw,4.5rem)] leading-[0.95]">
-            Seven years, <em>one exit.</em>
+            Six years, <em>one exit.</em>
           </h2>
           <p className="mt-6 max-w-[38ch] text-ink-muted">
             I started in frontend, founded an AI company and sold it, then built enterprise AI at a security company.

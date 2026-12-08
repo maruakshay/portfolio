@@ -62,7 +62,8 @@ export const briefs = [
 /** Freelance services, shown in the scrolling tab strip. */
 export const services = [
   "AI assistants & chatbots",
-  "RAG on your own docs",
+  "Voice AI assistants",
+  "AI search on your own data",
   "AI agents & automation",
   "LLM security review",
   "AI MVP, idea to launch",
@@ -111,7 +112,7 @@ export const proof = [
 // The 30-second version, for anyone skimming (recruiters first).
 export const quickFacts = [
   { k: "What I do", v: "Design and build AI products end to end: the idea, the screens, and the AI behind them." },
-  { k: "Experience", v: "7 years. Founded and sold an AI startup. Led and mentored teams of 4 to 5 engineers." },
+  { k: "Experience", v: "6 years. Founded and sold an AI startup. Led and mentored teams of 4 to 5 engineers." },
   { k: "Looking for", v: "Senior, Staff, or Lead AI / Product Engineer roles." },
   { k: "Where", v: "Based in India. Open to roles anywhere in the world, remote or relocation." },
 ];
@@ -181,7 +182,7 @@ export const ledger: LedgerEntry[] = [
       "I designed and built Juno, an AI assistant that answers big companies' questions about their own security, live, as they type. Support cases were solved 35% faster, and I set up the company's first checks on AI answers in production.",
     href: "https://www.jupiterone.com/",
     hrefLabel: "jupiterone.com",
-    stack: "React · TypeScript · AWS Bedrock · SSE streaming · RAG · OWASP LLM Top 10",
+    stack: "React · TypeScript · AWS Bedrock · SSE streaming · LLM evals · OWASP LLM Top 10",
   },
   {
     kind: "oss",
@@ -503,7 +504,7 @@ export const career: CareerEntry[] = [
     place: "India · remote, worldwide",
     title: "Freelance AI Engineer · full time",
     points: [
-      "I build AI features for clients: assistants, RAG on their documents, agents and streaming interfaces.",
+      "I build AI features for clients: chat and voice assistants, AI agents, search on their own data and streaming interfaces.",
       "I make AI apps more secure, cheaper and more reliable: audits, hardening and monitoring.",
     ],
   },
@@ -513,10 +514,10 @@ export const career: CareerEntry[] = [
     place: "India · remote",
     title: "Senior Full-Stack AI Engineer",
     points: [
-      "I helped SaaS products make their cybersecurity stronger.",
-      "I rebuilt the app and measured each performance improvement.",
+      "I built an AI voice assistant for one of the largest enterprise clients of Commotion. I maintained all of it: the real-time voice interface, the APIs, the LLM orchestration and the deployment.",
+      "I found and fixed prompt-injection risks in its LLM pipeline with layered guardrails (OWASP Top 10, OWASP LLM Top 10).",
     ],
-    lead: "I managed the rebuild of multi-authentication. I updated the authorization for each sub-consumer of the app.",
+    lead: "I designed role-based access for the multi-tenant platform, with least privilege and audit logs. I added security scans to CI/CD.",
   },
   {
     years: "2025 — 2026",
@@ -526,7 +527,7 @@ export const career: CareerEntry[] = [
     points: [
       "I designed and built Juno, an AI assistant for enterprise security teams. Answers appear word by word, with live tables of their systems (React, TypeScript, AWS Bedrock).",
       "I added safety rules, so that nobody can trick the assistant into a data leak. SOC2 and GDPR apply to the product (OWASP LLM Top 10, RAG hardening).",
-      "I added automatic quality checks on AI answers. Caching and summaries decreased the AI workload by ~45% (RAGAS, Braintrust).",
+      "I built LLM evals, guardrails and token optimization. LLM costs decreased by ~45%, and answers became 25–40% faster (Braintrust, LLM-as-a-judge).",
     ],
     lead: "I set the structure and the review process of the frontend. I mentored the team on AI in production.",
   },
@@ -537,7 +538,8 @@ export const career: CareerEntry[] = [
     title: "Founder & Senior AI Product Engineer · acquired",
     points: [
       "I grew an AI résumé SaaS to 40K+ users in 25 countries. Then I sold it.",
-      "I built AI writing that uses only the real experience of the user. I also built a scoring model that increased interview rates by 35%.",
+      "I built AI writing that uses only the real experience of the user (grounded generation, fewer hallucinations).",
+      "A hybrid job search (vector search, BM25 and LLM re-ranking) increased interview conversion by ~35%. Search became ~60% faster (ChromaDB).",
     ],
     lead: "I led an engineering team of 4. I owned the roadmap, the architecture and hiring.",
   },

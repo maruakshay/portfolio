@@ -176,15 +176,15 @@ export const skills: Spot[] = [
   ),
   skill(
     "rag",
-    "LLMs & RAG",
-    "AI that answers from your own docs",
+    "AI & LLMs",
+    "Assistants, agents and voice AI",
     [
-      "Retrieval-augmented generation for Juno at JupiterOne, on AWS Bedrock.",
-      "Cut the AI's workload about 45% with caching and summaries.",
-      "Local RAG with Chroma in miii, so your documents never leave your machine.",
+      "Built an AI voice assistant for a large enterprise client at Commotion.",
+      "Cut LLM costs about 45% on Juno at JupiterOne, on AWS Bedrock.",
+      "Hybrid search (vectors, BM25, LLM re-ranking) at Remote Leaps, and local AI with Ollama in miii.",
     ],
     [{ label: "miii deep-dive", href: "/work/miii" }],
-    "He builds AI that answers from a company's own documents, and makes it cheaper to run.",
+    "He builds AI assistants, agents and voice AI, and makes them cheaper to run.",
     { color: "#b6a6ff", accent: "#4c1d95" },
   ),
   skill(

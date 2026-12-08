@@ -25,7 +25,7 @@ export const plans: Plan[] = [
     price: "From $4k",
     meta: "2–6 weeks · We set the scope on a call",
     includes: [
-      "AI assistants, RAG on your documents, agents or automation",
+      "Chat or voice AI assistants, AI agents with tools and MCP, search on your own data, or automation",
       "Streaming interface in React / Next.js: answers appear word by word, with no spinners",
       "Answers that come from your data, with sources, guardrails and evals",
       "You know the cost per user before launch: caching and model routing",

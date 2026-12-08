@@ -56,7 +56,7 @@ export const faq = [
   },
   {
     q: "Which technologies do you use?",
-    a: "React, Next.js, TypeScript, Node and AWS (with Bedrock). I also use most large AI providers, in the cloud or on a local machine.",
+    a: "React, Next.js, TypeScript, Node, Python and AWS. For AI: OpenAI, Anthropic, AWS Bedrock, Vercel AI SDK, LangChain, LangGraph, MCP and Ollama for local models.",
   },
   {
     q: "What is the Trust Score?",
@@ -76,7 +76,7 @@ export const faq = [
   },
   {
     q: "Can I hire you just to build a feature?",
-    a: "Yes. That is the AI Feature Sprint. I build assistants, RAG on your documents, agents or streaming interfaces. I include the security checks from the start, so you build the feature only one time.",
+    a: "Yes. That is the AI Feature Sprint. I build chat and voice assistants, AI agents that use tools (MCP), search on your own data, and streaming interfaces. I include the security checks from the start, so you build the feature only one time.",
   },
 ];
 
@@ -131,7 +131,7 @@ export const selectedWork: WorkItem[] = [
     id: "juno",
     outcome: "The team solves support cases 35% faster.",
     tags: ["Security", "Cost", "Enterprise trust"],
-    lead: "I made it secure for SOC2 / GDPR enterprise customers. Each question uses ~45% less AI work.",
+    lead: "I made it secure for SOC2 / GDPR enterprise customers. LLM costs decreased by ~45%.",
     index: "01",
     org: "JupiterOne · 2025–26",
     title: "Juno",
@@ -141,9 +141,9 @@ export const selectedWork: WorkItem[] = [
     points: [
       "Streaming answers and live data tables on AWS Bedrock",
       "Protection against the OWASP LLM Top 10 in a SOC2 / GDPR product",
-      "~45% less AI work per question, with caching and summaries",
+      "~45% lower LLM cost and 25–40% faster answers, with evals, guardrails and token optimization",
     ],
-    stack: ["React", "TypeScript", "AWS Bedrock", "SSE", "RAG"],
+    stack: ["React", "TypeScript", "AWS Bedrock", "SSE", "Braintrust"],
     href: "https://www.jupiterone.com/",
     hrefLabel: "jupiterone.com",
     external: true,
@@ -195,8 +195,8 @@ export const selectedWork: WorkItem[] = [
 /** One-line impact per role, keyed by `career[].org` in lib/content.ts. */
 export const roleImpact: Record<string, string> = {
   Freelance: "Full time. I build AI features and make AI apps secure for clients worldwide.",
-  Commotion: "Full-stack AI and security for SaaS products. I led the rebuild of sign-in and permissions.",
-  JupiterOne: "I designed and built Juno, the AI assistant of the company. The team solves support cases 35% faster.",
+  Commotion: "I built an AI voice assistant for a large enterprise client, and I made it secure against prompt injection.",
+  JupiterOne: "I designed and built Juno, the AI assistant of the company. LLM costs decreased by ~45%.",
   "Remote Leaps": "I founded an AI résumé SaaS, grew it to 40K+ users and sold it.",
   "Virtual Internships": "I led a TypeScript migration across 20+ services. Incidents decreased by 40%.",
   "Rapid Innovation": "I built a full NFT marketplace and mentored 5 junior engineers.",
@@ -215,20 +215,20 @@ export interface Skill {
 export const skills: Skill[] = [
   {
     icon: "rag",
-    title: "LLMs & RAG",
-    body: "Assistants that answer from your documents and data. They show sources and do not guess.",
+    title: "AI & LLMs",
+    body: "Chat and voice assistants with function calling and structured outputs, on OpenAI, Anthropic and AWS Bedrock. Answers come from your data, with sources.",
     span: "wide",
   },
   {
     icon: "agents",
     title: "AI Agents",
-    body: "Agents that plan many steps, use tools and check their own work.",
+    body: "Agents that plan many steps, use tools through MCP and check their own work (LangGraph).",
     span: "narrow",
   },
   {
     icon: "evals",
     title: "Evals & Guardrails",
-    body: "Automatic quality checks on AI answers in production (RAGAS, Braintrust).",
+    body: "Automatic quality checks on AI answers in production (Braintrust, LLM-as-a-judge, RAGAS).",
     span: "narrow",
   },
   {

@@ -30,7 +30,7 @@ export const spinTracks: Record<TrackId, SpinTrack> = {
   feature: {
     id: "feature",
     tab: "I need an AI feature",
-    tabHint: "Assistant, RAG on your documents, agents, streaming interface",
+    tabHint: "Chat or voice assistant, AI agents, search on your data, streaming interface",
     situation: [
       { id: "s-roadmap", text: "AI is on our roadmap. Customers or investors ask for it." },
       { id: "s-team", text: "My team knows the product well. Nobody on the team shipped an LLM feature to real users." },

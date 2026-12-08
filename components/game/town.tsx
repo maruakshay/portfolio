@@ -857,7 +857,7 @@ function TownGameView() {
               </p>
               <h2 id="town-win-h">You know me now.</h2>
               <p>
-                Seven years of building: an AI startup founded and sold, enterprise AI in production, and a lot of open source. If
+                Six years of building: an AI startup founded and sold, enterprise AI in production, and a lot of open source. If
                 you&apos;re building something with AI, I build it end to end, and I&apos;m open for freelance projects.
               </p>
               <div className="town-win-actions">
