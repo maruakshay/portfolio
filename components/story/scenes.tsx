@@ -1,0 +1,225 @@
+import { ArrowUpRight } from "lucide-react";
+import type { ReactNode } from "react";
+import { callHref, profile } from "@/lib/content";
+import { community, credits, nextScene, shots, why } from "@/lib/story";
+import { Reveal } from "@/components/home/motion";
+import { Viewfinder, type Move } from "./viewfinder";
+import { Clapper } from "./clapper";
+
+function Scene({
+  id,
+  nav,
+  children,
+  className = "",
+}: {
+  id: string;
+  nav: "hey" | "story" | "work";
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <section id={id} data-nav={nav} className={`px-6 py-32 sm:px-10 sm:py-48 lg:py-56 ${className}`}>
+      <div className="mx-auto max-w-6xl">{children}</div>
+    </section>
+  );
+}
+
+/** Scene 01: the why. Big type, lots of air, one answer. */
+export function Why() {
+  return (
+    <Scene id="story" nav="story">
+      <Clapper n="01" slug={why.slug} camera={why.camera} />
+      <Reveal delay={0.05}>
+        <h2 className="rack mt-16 text-[clamp(3rem,9vw,8rem)] font-semibold leading-[0.9] tracking-[-0.06em]">
+          {why.lines[0]}
+          <br />
+          <span className="relative inline-block">
+            <span aria-hidden className="absolute inset-x-[-0.08em] bottom-[0.06em] -z-10 h-[0.38em] rounded-sm bg-sun" />
+            {why.lines[1]}
+          </span>
+        </h2>
+      </Reveal>
+      <Reveal delay={0.1}>
+        <p className="mt-16 max-w-[34ch] text-[clamp(1.3rem,2.3vw,2rem)] font-medium leading-[1.35] tracking-[-0.025em] text-ink/80 sm:ml-[20%]">
+          {why.answer}
+        </p>
+        <p className="mt-10 font-mono text-[0.75rem] uppercase tracking-[0.12em] text-ink-faint sm:ml-[20%]">{why.note}</p>
+      </Reveal>
+    </Scene>
+  );
+}
+
+const MOVES: Record<string, Move> = { features: "tilt", apps: "dolly", security: "crane" };
+
+/** Scene 02: what I create. One shot per craft, each with its b-roll. */
+export function Work() {
+  return (
+    <Scene id="work" nav="work" className="pt-8 sm:pt-16 lg:pt-16">
+      <Clapper n="02" slug="INT. THE WORKSHOP — DAY" camera="Three shots" take="3" />
+      <Reveal>
+        <h2 className="rack mt-12 max-w-[16ch] text-[clamp(2.6rem,6vw,5.5rem)] font-semibold leading-[0.95] tracking-[-0.055em]">
+          What I create.
+        </h2>
+      </Reveal>
+
+      <ol className="mt-28 space-y-40 sm:mt-36 sm:space-y-56">
+        {shots.map((s, i) => (
+          <li key={s.id} className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className={`lg:col-span-7 ${i % 2 ? "lg:order-2" : ""}`}>
+              <Viewfinder
+                src={`/broll/${s.id}`}
+                label={`B-roll: ${s.credit}`}
+                camera={s.camera}
+                take={`Shot ${s.n} · ${s.take}`}
+                lens={s.lens}
+                move={MOVES[s.id]}
+              />
+            </div>
+            <Reveal className={`lg:col-span-5 ${i % 2 ? "lg:order-1" : ""}`}>
+              <p className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-ink-faint">Shot {s.n}</p>
+              <h3 className="mt-4 text-[clamp(2.4rem,4.5vw,4rem)] font-semibold leading-none tracking-[-0.05em]">
+                {s.title}
+              </h3>
+              <p className="mt-6 max-w-[38ch] text-[1.15rem] leading-[1.6] text-ink/75">{s.line}</p>
+              <div className="mt-10 border-l-2 border-sun pl-5">
+                <p className="text-[0.95rem] font-semibold text-ink">{s.credit}</p>
+                <p className="mt-1 max-w-[38ch] text-[0.98rem] leading-[1.55] text-ink-muted">{s.proof}</p>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-underline mt-4 inline-flex items-center gap-1.5 text-[0.95rem] font-medium text-ink"
+                >
+                  {s.hrefLabel}
+                  <ArrowUpRight className="size-4" aria-hidden />
+                </a>
+              </div>
+            </Reveal>
+          </li>
+        ))}
+      </ol>
+    </Scene>
+  );
+}
+
+/** Scene 03: the story so far, set like end-of-film credits. */
+export function Credits() {
+  return (
+    <Scene id="credits" nav="story">
+      <Clapper n="04" slug="Montage — six years" camera="Slow roll" />
+      <ol className="mx-auto mt-24 max-w-3xl space-y-16 text-center sm:mt-32 sm:space-y-20">
+        {credits.map((c, i) => (
+          <Reveal as="li" key={c.where} delay={i * 0.05}>
+            <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-ink-faint">{c.years}</p>
+            <p className="mt-3 text-[clamp(1.1rem,1.6vw,1.3rem)] text-ink-muted">{c.role}</p>
+            <p className="mt-1 text-[clamp(1.8rem,3.6vw,3rem)] font-semibold leading-tight tracking-[-0.045em] text-ink">
+              {c.where}
+            </p>
+          </Reveal>
+        ))}
+      </ol>
+    </Scene>
+  );
+}
+
+/** Scene 04: the community. Wide shot, the people the work is for. */
+export function Community() {
+  return (
+    <Scene id="community" nav="story" className="bg-[linear-gradient(180deg,transparent,#fff7d6_30%,#fff7d6_70%,transparent)]">
+      <Clapper n="05" slug={community.slug} camera={community.camera} />
+      <Reveal>
+        <h2 className="rack mt-12 text-[clamp(2.6rem,6vw,5.5rem)] font-semibold leading-[0.95] tracking-[-0.055em]">
+          {community.title[0]}
+          <br />
+          <span className="text-ink/45">{community.title[1]}</span>
+        </h2>
+      </Reveal>
+
+      <div className="mt-24 grid items-start gap-16 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <Viewfinder
+            src="/broll/community"
+            label="B-roll: people gather around what gets built"
+            camera={community.camera}
+            take="Shot 05 · Take 1"
+            lens="16mm · wide"
+            move="pull"
+          />
+        </div>
+        <Reveal className="lg:col-span-5 lg:pt-6">
+          <p className="max-w-[38ch] text-[1.15rem] leading-[1.6] text-ink/75">{community.body}</p>
+          <dl className="mt-12 space-y-8">
+            {community.stats.map((s) => (
+              <div key={s.k} className="flex flex-row-reverse items-baseline justify-end gap-5">
+                <dt className="text-[0.98rem] leading-snug text-ink-muted">{s.k}</dt>
+                <dd className="w-[4.5ch] shrink-0 text-[2.4rem] font-semibold leading-none tracking-[-0.05em] text-ink">
+                  {s.v}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-12 flex flex-wrap gap-x-6 gap-y-3 text-[0.98rem] font-medium text-ink">
+            <a href={profile.instagramLifts} target="_blank" rel="noopener noreferrer" className="link-underline">
+              @akshaay.lifts
+            </a>
+            <a href={profile.instagramBuilds} target="_blank" rel="noopener noreferrer" className="link-underline">
+              @akshaay.builds
+            </a>
+            <a href="/cerebral-palsy" className="link-underline">
+              Cerebral palsy guide
+            </a>
+            <a href={profile.github} target="_blank" rel="noopener noreferrer" className="link-underline">
+              GitHub
+            </a>
+          </div>
+        </Reveal>
+      </div>
+    </Scene>
+  );
+}
+
+/** Scene 05 and the end card. */
+export function NextScene() {
+  const book = callHref();
+  const external = book.startsWith("http");
+  return (
+    <>
+      <section id="next" className="relative isolate overflow-hidden px-6 pb-24 pt-32 sm:px-10 sm:pb-32 sm:pt-48">
+        <div aria-hidden className="sun-wash absolute inset-x-0 bottom-0 -z-10 h-[90%] rotate-180" />
+        <div className="mx-auto max-w-6xl">
+          <Clapper n="06" slug={nextScene.slug} camera="Your call" />
+          <Reveal>
+            <h2 className="rack mt-12 text-[clamp(3rem,9vw,8rem)] font-semibold leading-[0.9] tracking-[-0.06em]">
+              {nextScene.title[0]}
+              <br />
+              {nextScene.title[1]}
+            </h2>
+            <p className="mt-12 max-w-[40ch] text-[1.2rem] leading-[1.6] text-ink/75">{nextScene.body}</p>
+            <div className="mt-14 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
+              <a href={book} target={external ? "_blank" : undefined} rel="noopener noreferrer" className="btn-notch">
+                Book a free 20-minute call
+                <ArrowUpRight className="size-4" aria-hidden />
+              </a>
+              <a href="/chat" className="btn-ghost min-h-[56px]">
+                Ask my AI about me
+              </a>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+      <footer className="px-6 pb-12 sm:px-10">
+        <div className="mx-auto flex max-w-6xl flex-col gap-6 border-t border-ink/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-ink-faint">
+            Fade out. · {profile.name} · Freelance features, apps &amp; security
+          </p>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[0.95rem] text-ink-muted">
+            <li><a className="link-underline hover:text-ink" href={`mailto:${profile.email}`}>Email</a></li>
+            <li><a className="link-underline hover:text-ink" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a className="link-underline hover:text-ink" href={profile.resume} target="_blank" rel="noopener noreferrer">Résumé</a></li>
+            <li><a className="link-underline hover:text-ink" href="/checklist">AI checklist</a></li>
+          </ul>
+        </div>
+      </footer>
+    </>
+  );
+}

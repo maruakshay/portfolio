@@ -1,40 +1,59 @@
 import { ImageResponse } from "next/og";
-import { C, OG_SIZE, OgFrame, ogFonts } from "@/lib/og";
+import { MarkSvg } from "@/lib/brand";
+import { C, OG_SIZE, SUN_WASH, ogFonts } from "@/lib/og";
 
 export const alt =
-  "Akshay Maru, AI production engineer: I take your AI app from demo to production.";
+  "Akshay Maru, freelancer: I build AI features, apps and security, so people have something good to gather around.";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
-const PROOF = [
-  { k: "40K+", v: "users on my AI SaaS" },
-  { k: "Sold", v: "my AI SaaS, acquired" },
-  { k: "~45%", v: "AI cost cut at JupiterOne" },
-];
-
+// The share card is the site's opening shot: sun at the top, a short hello,
+// the name huge across the bottom of the frame.
 export default async function OpengraphImage() {
   return new ImageResponse(
     (
-      <OgFrame tag="SECURE · CHEAPER · TRUSTED">
-        <div style={{ display: "flex", flexDirection: "column", fontSize: 84, lineHeight: 1.02, letterSpacing: -3.4 }}>
-          <span>I take your AI app</span>
-          <span style={{ fontFamily: "Source Serif", fontStyle: "italic", fontWeight: 700, letterSpacing: -1.5, marginTop: 6 }}>
-            from demo to production.
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          backgroundColor: C.bg,
+          backgroundImage: SUN_WASH,
+          color: C.ink,
+          fontFamily: "Inter Tight",
+          overflow: "hidden",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "44px 60px 0" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+            <MarkSvg size={52} />
+            <span style={{ fontFamily: "Plex Mono", fontSize: 20, letterSpacing: 3, color: C.muted }}>FADE IN:</span>
+          </div>
+          <span style={{ fontFamily: "Plex Mono", fontSize: 19, letterSpacing: 2.5, color: C.muted }}>
+            FREELANCE · FEATURES · APPS · SECURITY
           </span>
         </div>
 
-        <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", borderTop: `1px solid ${C.rule}`, paddingTop: 26 }}>
-          <div style={{ display: "flex", gap: 56 }}>
-            {PROOF.map((p) => (
-              <div key={p.k} style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-                <span style={{ fontSize: 44, letterSpacing: -1.5, color: C.accent, lineHeight: 1 }}>{p.k}</span>
-                <span style={{ fontSize: 20, color: C.muted }}>{p.v}</span>
-              </div>
-            ))}
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <div style={{ display: "flex", flexDirection: "column", padding: "0 64px", fontSize: 40, lineHeight: 1.2, letterSpacing: -1.2 }}>
+            <span style={{ color: "rgba(20,20,20,0.45)" }}>Hey! I&apos;m Akshay, a freelancer.</span>
+            <span style={{ color: "rgba(20,20,20,0.75)" }}>I build features, apps and security.</span>
           </div>
-          <span style={{ fontFamily: "Plex Mono", fontSize: 18, letterSpacing: 2, color: C.faint }}>AI PRODUCTION ENGINEER</span>
+          <span
+            style={{
+              fontSize: 218,
+              lineHeight: 0.8,
+              letterSpacing: -15,
+              margin: "20px 0 26px 40px",
+              whiteSpace: "nowrap",
+            }}
+          >
+            Akshay Maru
+          </span>
         </div>
-      </OgFrame>
+      </div>
     ),
     { ...size, fonts: await ogFonts() },
   );

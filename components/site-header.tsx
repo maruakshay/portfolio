@@ -3,136 +3,75 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
-import { callHref } from "@/lib/content";
-import { Wordmark } from "@/components/ornament";
+import { Sun } from "lucide-react";
 
-const NAV = [
-  { hash: "diagnose", label: "Fit check" },
-  { hash: "work", label: "Work" },
-  { hash: "experience", label: "Experience" },
-  { hash: "services", label: "Services" },
-  { hash: "creator", label: "Creator" },
+type NavId = "hey" | "story" | "work" | "chat";
+
+const NAV: { id: NavId; label: string; hash?: string; href?: string }[] = [
+  { id: "hey", label: "Hey", hash: "top" },
+  { id: "story", label: "Story", hash: "story" },
+  { id: "work", label: "Work", hash: "work" },
+  { id: "chat", label: "Chat", href: "/chat" },
 ];
 
-/** Nav is 60% work (Work, Services, Experience), 40% creator (Creator, CP guide).
- *  Standalone pages shown in the nav next to the home anchors. */
-const PAGES = [{ href: "/cerebral-palsy", label: "Cerebral palsy" }];
-
 /**
- * Sticky minimal nav: "am." wordmark (name lives in the hero eyebrow) · Work · Services · Experience · About · Book a call.
- * Transparent over the hero, a blurred bar once the page scrolls. On inner
- * pages the section links point back to the home page anchors.
+ * One black pill, centred at the top of every page: Hey · Story · Work · Chat.
+ * On the home page the pill follows the scene in view: each section carries
+ * data-nav="hey|story|work" and the one nearest the top lights up in sun yellow.
  */
 export function SiteHeader() {
   const pathname = usePathname();
   const home = pathname === "/";
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-  const external = callHref().startsWith("http");
+  const [active, setActive] = useState<NavId | null>(home ? "hey" : pathname === "/chat" ? "chat" : null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  // Links close the mobile menu on click; Escape closes it too.
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
-
-  const links = [
-    ...NAV.map((n) => ({ href: home ? `#${n.hash}` : `/#${n.hash}`, label: n.label, page: false })),
-    // On the home page the menu stays on the sale; the CP guide is linked from
-    // the Creator section and the footer. Other pages keep it in the menu.
-    ...(home ? [] : PAGES.map((p) => ({ ...p, page: true }))),
-  ];
+    if (!home) return;
+    const els = Array.from(document.querySelectorAll<HTMLElement>("[data-nav]"));
+    if (!els.length || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const hit = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (hit) setActive(hit.target.getAttribute("data-nav") as NavId);
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [home]);
 
   return (
     <>
-      <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
-          scrolled || !home || open
-            ? "border-b border-rule bg-canvas/75 backdrop-blur-md"
-            : "border-b border-transparent bg-transparent"
-        }`}
-      >
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 sm:px-4 sm:pt-5">
         <nav
           aria-label="Primary"
-          className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-10"
+          className="pointer-events-auto flex max-w-full items-center gap-0 rounded-full bg-ink p-1 sm:gap-0.5 sm:p-1.5 shadow-[0_14px_34px_-14px_rgba(20,20,20,0.55)]"
         >
           <Link
             href="/"
             aria-label="Akshay Maru, home"
-            className="flex items-center text-[1.7rem] leading-none"
+            className="inline-flex size-9 shrink-0 items-center sm:mr-1 justify-center rounded-full text-sun transition-transform hover:rotate-45"
           >
-            <Wordmark />
+            <Sun className="size-[1.15rem]" strokeWidth={1.8} aria-hidden />
           </Link>
-
-          <div className="flex items-center gap-1 sm:gap-2">
-            <ul className="mr-1 hidden items-center gap-1 lg:flex">
-              {links.map((l) => (
-                <li key={l.href}>
-                  <Link
-                    href={l.href}
-                    aria-current={l.page && pathname === l.href ? "page" : undefined}
-                    className="rounded-full px-3.5 py-2 font-mono text-[0.75rem] uppercase tracking-[0.08em] text-ink-muted transition-colors hover:text-ink aria-[current=page]:text-ink"
-                  >
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <a
-              href={callHref()}
-              target={external ? "_blank" : undefined}
-              rel="noopener noreferrer"
-              className="inline-flex h-10 items-center rounded-full bg-volt px-4 text-[0.9rem] font-semibold text-[#0b0b0c] transition-colors hover:bg-[#ff6d38]"
-            >
-              Book a call
-            </a>
-            <button
-              type="button"
-              onClick={() => setOpen((o) => !o)}
-              aria-expanded={open}
-              aria-controls="mobile-nav"
-              aria-label={open ? "Close menu" : "Open menu"}
-              className="inline-flex size-10 items-center justify-center rounded-full border border-rule text-ink transition-colors hover:border-ink/30 lg:hidden"
-            >
-              {open ? <X aria-hidden className="size-5" /> : <Menu aria-hidden className="size-5" />}
-            </button>
-          </div>
+          {NAV.map((n) => {
+            const href = n.href ?? (home ? `#${n.hash}` : `/#${n.hash}`);
+            const on = active === n.id;
+            return (
+              <Link
+                key={n.id}
+                href={href}
+                aria-current={on ? (n.href ? "page" : "location") : undefined}
+                className={`rounded-full px-3 py-1.5 text-[0.92rem] font-medium tracking-[-0.01em] transition-colors sm:px-4 sm:text-[0.95rem] ${
+                  on ? "bg-sun/20 text-sun" : "text-canvas/70 hover:text-canvas"
+                }`}
+              >
+                {n.label}
+              </Link>
+            );
+          })}
         </nav>
-        {open && (
-          <nav id="mobile-nav" aria-label="Mobile" className="border-t border-rule lg:hidden">
-            <ul className="mx-auto flex max-w-7xl flex-col px-4 py-3 sm:px-6">
-              {links.map((l) => (
-                <li key={l.href}>
-                  <Link
-                    href={l.href}
-                    onClick={() => setOpen(false)}
-                    aria-current={l.page && pathname === l.href ? "page" : undefined}
-                    className="flex items-center justify-between border-b border-rule py-4 text-[1.15rem] text-ink-muted transition-colors last:border-0 hover:text-ink aria-[current=page]:text-ink"
-                  >
-                    {l.label}
-                    {l.page && (
-                      <span className="font-mono text-[0.65rem] uppercase tracking-[0.08em] text-volt">
-                        Guide
-                      </span>
-                    )}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        )}
       </header>
-      {!home && <div className="h-16" aria-hidden />}
+      {!home && <div className="h-20" aria-hidden />}
     </>
   );
 }

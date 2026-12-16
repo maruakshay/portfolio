@@ -16,15 +16,30 @@ type Status = "idle" | "streaming" | "error";
 const INITIAL: Message = {
   role: "Assistant",
   content:
-    "I'm Akshay's AI, grounded in his actual background. Ask about Commotion, the JupiterOne work, miii, the AI security framework, how he leads teams, or whether he'd fit yours.",
+    "Hey! I'm Akshay's AI. I know his real story: the work at JupiterOne and Commotion, miii, the AI security guides, and why he builds for a community. What would you like to know?",
 };
 
 const PROMPTS = [
   "What is miii, the Claude Code alternative?",
   "Walk me through the JupiterOne work.",
-  "How does Akshay lead engineering teams?",
-  "Why should I hire Akshay?",
+  "Why does Akshay build things?",
+  "Can he build a feature for my app?",
 ];
+
+function Cue({ who }: { who: string }) {
+  return (
+    <span className="mb-2 block font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink-faint">{who}</span>
+  );
+}
+function Thinking() {
+  return (
+    <p aria-live="polite" className="flex items-center gap-3 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-ink-faint">
+      <span className="rec-dot" aria-hidden />
+      Akshay (V.O.) is thinking
+    </p>
+  );
+}
+
 
 export function ChatFull({ embedded = false }: { embedded?: boolean } = {}) {
   const [messages, setMessages] = useState<Message[]>([INITIAL]);
@@ -91,57 +106,60 @@ export function ChatFull({ embedded = false }: { embedded?: boolean } = {}) {
   }
 
   return (
-    <div className={embedded ? "flex h-full min-h-0 flex-col" : "flex h-[calc(100dvh-var(--chrome-h,64px))] flex-col"}>
-      {/* Log */}
+    <div className={embedded ? "flex h-full min-h-0 flex-col" : "relative isolate flex h-[calc(100dvh-var(--chrome-h,80px))] flex-col"}>
+      {!embedded && <div aria-hidden className="sun-wash pointer-events-none absolute inset-x-0 -top-20 -z-10 h-[70%]" />}
+
+      {/* Log: the interview, set like a script */}
       <div className="flex-1 overflow-y-auto">
-        <div className={`mx-auto max-w-2xl space-y-6 px-5 text-[1.0625rem] leading-[1.65] md:px-8 ${embedded ? "py-6" : "py-10"}`}>
-          <div className="text-center">
-            <p className="label">{"// "}ask_akshay.ai</p>
-            <p className="mt-1 hl text-xl">
-              A conversation with the portfolio
-            </p>
-          </div>
+        <div className={`mx-auto max-w-2xl space-y-10 px-6 text-[1.0625rem] leading-[1.7] md:px-8 ${embedded ? "py-6" : "pb-16 pt-10 sm:pt-16"}`}>
+          {!embedded && (
+            <header className="pb-6">
+              <p className="flex flex-wrap items-center gap-3 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-ink-faint">
+                <span className="rounded-full bg-ink px-2.5 py-1 text-sun">Interview</span>
+                INT. A QUIET ROOM — ANY TIME
+              </p>
+              <h1 className="mt-8 text-[clamp(2.6rem,7vw,4.5rem)] font-semibold leading-[0.95] tracking-[-0.055em]">
+                Ask me anything.
+              </h1>
+              <p className="mt-5 max-w-[42ch] text-[1.1rem] leading-[1.6] text-ink/65">
+                An AI that answers as me, from my real résumé. Ask about the work, why I build, or if I fit your project.
+              </p>
+            </header>
+          )}
+
           {messages.map((m, i) =>
             m.role === "User" ? (
-              <p key={i} className="border-l-2 border-ink/30 pl-4 text-ink">
-                <span className="label mb-1 block">You</span>
+              <div key={i} className="ml-auto w-fit max-w-[85%] rounded-[22px] rounded-br-md bg-ink px-5 py-3 text-canvas">
+                <span className="sr-only">You: </span>
                 {m.content}
-              </p>
+              </div>
             ) : m.content ? (
-              <div
-                key={i}
-                className="prose-folio text-ink-muted [&_li]:mb-1 [&_p]:mb-3 [&_ul]:mb-3 [&_*:last-child]:mb-0"
-              >
-                <ReactMarkdown remarkPlugins={[remarkGfm]}>{m.content}</ReactMarkdown>
+              <div key={i}>
+                <Cue who="Akshay (V.O.)" />
+                <div className="prose-folio text-ink/80 [&_li]:mb-1 [&_p]:mb-3 [&_ul]:mb-3 [&_*:last-child]:mb-0">
+                  <ReactMarkdown remarkPlugins={[remarkGfm]}>{m.content}</ReactMarkdown>
+                </div>
               </div>
             ) : (
-              <span key={i} className="label normal-case tracking-normal">
-                <span className="mark mark-blink mr-2.5 align-middle" />
-                thinking
-              </span>
+              <Thinking key={i} />
             ),
           )}
 
-          {streaming && messages[messages.length - 1]?.role === "User" && (
-            <span className="label normal-case tracking-normal">
-              <span className="mark mark-blink mr-2.5 align-middle" />
-              thinking
-            </span>
-          )}
+          {streaming && messages[messages.length - 1]?.role === "User" && <Thinking />}
 
           {status === "error" && (
-            <p className="border border-volt/50 bg-volt/5 px-3 py-2 text-volt-deep">
-              Something broke on my end. Try again, or just email me.
+            <p role="alert" className="rounded-2xl bg-sun-soft px-4 py-3 text-ink">
+              Cut. Something broke on my end. Try again, or just email me.
             </p>
           )}
 
           {messages.length === 1 && status === "idle" && (
-            <div className="grid grid-cols-1 gap-2 pt-2 sm:grid-cols-2">
+            <div className="flex flex-wrap gap-2.5 pt-2">
               {PROMPTS.map((p) => (
                 <button
                   key={p}
                   onClick={() => send(p)}
-                  className="rounded-sm border border-rule bg-canvas-deep/60 px-3 py-2.5 text-left text-ink-muted transition-colors hover:border-volt hover:text-volt"
+                  className="rounded-full border border-rule bg-canvas-deep px-4 py-2 text-left text-[0.95rem] text-ink/75 transition-colors hover:border-ink hover:text-ink"
                 >
                   {p}
                 </button>
@@ -152,33 +170,32 @@ export function ChatFull({ embedded = false }: { embedded?: boolean } = {}) {
         </div>
       </div>
 
-      {/* Input */}
-      <div className="border-t border-rule bg-canvas-deep/50">
-        <div className="mx-auto max-w-2xl px-5 py-4 md:px-8">
-          <div className="flex items-end gap-1.5 rounded-sm border border-rule bg-canvas transition-colors focus-within:border-volt">
+      {/* Input: one white pill, black send button */}
+      <div className="bg-gradient-to-t from-canvas via-canvas to-transparent">
+        <div className="mx-auto max-w-2xl px-6 pb-5 pt-3 md:px-8">
+          <div className="flex items-end gap-1.5 rounded-[28px] bg-canvas-deep p-1.5 shadow-[0_20px_50px_-24px_rgba(20,20,20,0.35)] ring-1 ring-rule transition-shadow focus-within:shadow-[0_0_0_4px_var(--color-sun-soft),0_20px_50px_-24px_rgba(20,20,20,0.35)] focus-within:ring-ink/40">
             <textarea
               ref={inputRef}
               value={input}
               rows={1}
               maxLength={500}
               aria-label="Ask Akshay's AI about his work"
-              placeholder="Ask about Akshay's work…"
+              placeholder="Ask about my work, or why I build…"
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={onKeyDown}
-              className="min-h-11 flex-1 resize-none bg-transparent px-3.5 py-3 text-[1.0625rem] text-ink placeholder:text-ink-faint focus:outline-none"
-              style={{ caretColor: "var(--color-volt)" }}
+              className="min-h-11 flex-1 resize-none bg-transparent px-4 py-2.5 text-[1.0625rem] text-ink placeholder:text-ink-faint focus:outline-none"
             />
             <button
               onClick={() => send(input)}
               disabled={!input.trim() || streaming}
               aria-label="Send"
-              className="m-1.5 inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-volt text-canvas transition-colors hover:bg-volt-deep disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-ink text-sun transition-transform hover:scale-105 disabled:cursor-not-allowed disabled:opacity-30"
             >
-              <ArrowUp className="size-4" />
+              <ArrowUp className="size-[1.1rem]" />
             </button>
           </div>
-          <p className="label mt-2.5 text-ink-faint">
-            grounded in Akshay&apos;s résumé · no fabrication
+          <p className="mt-3 text-center font-mono text-[0.68rem] uppercase tracking-[0.12em] text-ink-faint">
+            Answers come from my résumé · no made-up facts
           </p>
         </div>
       </div>
