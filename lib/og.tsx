@@ -7,14 +7,20 @@ import { MARK, MarkSvg } from "@/lib/brand";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
+// Light, like the site's opening shot: warm white, one sun, ink type.
 export const C = {
-  bg: MARK.ink,
-  ink: MARK.paper,
-  muted: "rgba(242,236,226,0.68)",
-  faint: "rgba(242,236,226,0.45)",
-  rule: "rgba(242,236,226,0.14)",
-  accent: MARK.accent,
+  bg: MARK.paper,
+  ink: MARK.ink,
+  muted: "rgba(20,20,20,0.62)",
+  faint: "rgba(20,20,20,0.42)",
+  rule: "rgba(20,20,20,0.12)",
+  accent: MARK.ink,
+  sun: MARK.sun,
 };
+
+/** The sun glow at the top of every card. */
+export const SUN_WASH =
+  "radial-gradient(circle at 50% -12%, #FFD21F 0%, #FFDF5C 16%, #FFEFA6 32%, #FFF8DC 46%, #FFFDF6 62%)";
 
 export async function ogFonts() {
   const dir = join(process.cwd(), "lib/og-fonts");
@@ -30,7 +36,7 @@ export async function ogFonts() {
   ];
 }
 
-/** Dark card frame: faint dot grid, header with mark + availability. */
+/** Light card frame: the sun at the top, header with mark + billing line. */
 export function OgFrame({ children, tag }: { children: React.ReactNode; tag: string }) {
   return (
     <div
@@ -40,10 +46,9 @@ export function OgFrame({ children, tag }: { children: React.ReactNode; tag: str
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        padding: "56px 72px",
+        padding: "52px 72px",
         backgroundColor: C.bg,
-        backgroundImage: "radial-gradient(circle, rgba(242,236,226,0.10) 1.2px, transparent 1.4px)",
-        backgroundSize: "28px 28px",
+        backgroundImage: SUN_WASH,
         color: C.ink,
         fontFamily: "Inter Tight",
       }}
@@ -54,7 +59,7 @@ export function OgFrame({ children, tag }: { children: React.ReactNode; tag: str
           <span style={{ fontFamily: "Plex Mono", fontSize: 22, letterSpacing: 3, color: C.muted }}>AKSHAY MARU</span>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 12, fontFamily: "Plex Mono", fontSize: 20, letterSpacing: 2.5, color: C.muted }}>
-          <div style={{ width: 12, height: 12, borderRadius: 999, backgroundColor: C.accent }} />
+          <div style={{ width: 12, height: 12, borderRadius: 999, backgroundColor: C.ink }} />
           {tag}
         </div>
       </div>

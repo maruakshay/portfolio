@@ -22,17 +22,15 @@ export default async function WorkOgImage({ params }: { params: Promise<{ slug: 
 
   return new ImageResponse(
     (
-      <OgFrame tag="PROJECT DEEP-DIVE">
+      <OgFrame tag="B-ROLL · PROJECT DEEP-DIVE">
         <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
           <span style={{ fontSize: 112, lineHeight: 1, letterSpacing: -4.5 }}>{name}</span>
           <span
             style={{
-              fontFamily: "Source Serif",
-              fontStyle: "italic",
-              fontWeight: 700,
-              fontSize: 46,
-              lineHeight: 1.15,
-              letterSpacing: -0.8,
+              fontSize: 44,
+              lineHeight: 1.2,
+              letterSpacing: -1.2,
+              color: C.muted,
               maxWidth: 980,
             }}
           >

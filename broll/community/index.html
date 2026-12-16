@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, height=720" />
+    <!-- B-roll 04 · Community. One thing gets built, people gather around it, the circle grows. -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #fffdf6;
+        --sun: #ffd43b;
+        --ink: #141414;
+        --muted: #77746a;
+        --font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1280px; height: 720px; overflow: hidden; background: var(--ground); }
+      #root {
+        position: relative; width: 100%; height: 100%; overflow: hidden;
+        background: radial-gradient(50% 60% at 50% 45%, #fff1b0 0%, #fff8dc 45%, var(--ground) 80%);
+        font-family: var(--font-display); color: var(--ink);
+      }
+      #rig { position: absolute; inset: 0; transform-origin: 50% 45%; }
+      svg.web { position: absolute; inset: 0; width: 1280px; height: 720px; }
+      .core {
+        position: absolute; left: 640px; top: 320px; width: 150px; height: 150px; margin: -75px 0 0 -75px;
+        border-radius: 44px; background: var(--ink); color: var(--sun); display: flex; align-items: center; justify-content: center;
+        font-size: 30px; font-weight: 600; letter-spacing: -0.03em; box-shadow: 0 30px 60px -25px rgba(20,20,20,0.5);
+      }
+      .node {
+        position: absolute; width: 150px; margin-left: -75px; text-align: center; opacity: 0;
+      }
+      .node i { display: block; width: 26px; height: 26px; margin: 0 auto 10px; border-radius: 50%; background: var(--sun); border: 3px solid var(--ink); }
+      .node span { position: relative; font-size: 20px; color: var(--ink); white-space: nowrap; background: #fffdf6; padding: 3px 12px; border-radius: 999px; box-shadow: 0 0 0 1px rgba(20,20,20,0.1); }
+      #title { position: absolute; left: 64px; bottom: 44px; font-size: 30px; font-weight: 600; letter-spacing: -0.03em; opacity: 0; }
+      #title b { font-weight: 600; background: var(--sun); padding: 0 8px; border-radius: 6px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="9" data-width="1280" data-height="720">
+      <div id="rig" class="clip" data-start="0" data-duration="9" data-track-index="0">
+        <svg class="web" viewBox="0 0 1280 720" fill="none" stroke="#141414" stroke-width="2" stroke-linecap="round" id="web"></svg>
+        <div class="core" id="core">build</div>
+      </div>
+      <div id="title" class="clip" data-start="0" data-duration="9" data-track-index="1"><b>Community</b> · people gather around what works</div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      // Fixed positions (no randomness): the people who show up around a thing that works.
+      const nodes = [
+        [330, 170, "a developer"], [640, 95, "a founder"], [950, 170, "a security team"],
+        [1060, 380, "a patient"], [880, 545, "a lifter with CP"], [400, 545, "a student"], [220, 380, "a contributor"],
+      ];
+      const web = document.getElementById("web");
+      const rig = document.getElementById("rig");
+      const NS = "http://www.w3.org/2000/svg";
+      nodes.forEach(([x, y, label], i) => {
+        const line = document.createElementNS(NS, "line");
+        line.setAttribute("x1", 640); line.setAttribute("y1", 320);
+        line.setAttribute("x2", x); line.setAttribute("y2", y);
+        line.setAttribute("class", "spoke");
+        const len = Math.hypot(x - 640, y - 320);
+        line.setAttribute("stroke-dasharray", len);
+        line.setAttribute("stroke-dashoffset", len);
+        web.appendChild(line);
+        const n = document.createElement("div");
+        n.className = "node";
+        n.style.left = x + "px"; n.style.top = y - 18 + "px";
+        n.innerHTML = "<i></i><span>" + label + "</span>";
+        rig.appendChild(n);
+      });
+      // Ring links between neighbours: the people start talking to each other.
+      nodes.forEach(([x, y], i) => {
+        const [x2, y2] = nodes[(i + 1) % nodes.length];
+        const l = document.createElementNS(NS, "line");
+        l.setAttribute("x1", x); l.setAttribute("y1", y); l.setAttribute("x2", x2); l.setAttribute("y2", y2);
+        l.setAttribute("class", "ring"); l.setAttribute("stroke-opacity", "0.25");
+        const len = Math.hypot(x2 - x, y2 - y);
+        l.setAttribute("stroke-dasharray", len); l.setAttribute("stroke-dashoffset", len);
+        web.appendChild(l);
+      });
+      const tl = gsap.timeline({ paused: true });
+      // Camera: start tight on the one thing, then pull out wide to reveal the circle.
+      tl.fromTo("#rig", { scale: 1.9 }, { scale: 1, duration: 4.2, ease: "power2.inOut" }, 0);
+      tl.fromTo("#core", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.8)" }, 0.2);
+      tl.to(".spoke", { strokeDashoffset: 0, duration: 0.7, stagger: 0.28, ease: "power2.out" }, 1.4);
+      tl.fromTo(".node", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.28, ease: "power3.out" }, 1.8);
+      tl.to(".ring", { strokeDashoffset: 0, duration: 0.6, stagger: 0.15, ease: "power1.out" }, 4.6);
+      tl.to("#rig", { scale: 1.04, duration: 3.9, ease: "none" }, 4.6);
+      tl.fromTo("#title", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 4.4);
+      tl.to(["#rig", "#title"], { opacity: 0, duration: 0.5 }, 8.5);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

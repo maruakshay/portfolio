@@ -40,12 +40,12 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0b0b0c",
+  themeColor: "#fffdf6",
 };
 
-const TITLE = "Akshay Maru, AI Production Engineer | Secure, cost-efficient AI apps";
+const TITLE = "Akshay Maru, freelancer | AI features, apps & security";
 const DESCRIPTION =
-  "I take AI apps from demo to production: security hardening (OWASP LLM Top 10), AI cost cutting, and reliability your customers can trust. Ex-JupiterOne, founder of an acquired AI SaaS, and creator at @akshaay.lifts sharing life with cerebral palsy.";
+  "I'm Akshay, a freelancer. I build AI features, apps and security, so people have something good to gather around. Ex-JupiterOne, founder of an acquired AI SaaS, and I share what I build for fun on @akshaay.builds.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -73,6 +73,7 @@ export const metadata: Metadata = {
     "React",
     "Content creator",
     "akshaay.lifts",
+    "akshaay.builds",
   ],
   authors: [{ name: profile.name, url: siteUrl }],
   creator: profile.name,
@@ -120,7 +121,7 @@ const JSON_LD = {
     email: `mailto:${profile.email}`,
     image: `${siteUrl}/opengraph-image`,
     homeLocation: { "@type": "Country", name: profile.location },
-    sameAs: [profile.github, profile.linkedin, profile.instagramLifts, "https://miii.in/"],
+    sameAs: [profile.github, profile.linkedin, profile.instagramLifts, profile.instagramBuilds, "https://miii.in/"],
     knowsAbout: [
       "Large language models",
       "Retrieval-augmented generation",
@@ -143,7 +144,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="bg-[#0b0b0c]" suppressHydrationWarning>
+    <html lang="en" className="bg-[#fffdf6]" suppressHydrationWarning>
       <body
         className={`${sans.variable} ${serif.variable} ${poster.variable} ${plexMono.variable} antialiased`}
       >
@@ -158,7 +159,7 @@ export default function RootLayout({
         </Script>
         {children}
         <CommandPalette />
-        <Toaster position="bottom-right" theme="dark" />
+        <Toaster position="bottom-right" theme="light" />
         <Analytics />
       </body>
     </html>

@@ -16,6 +16,7 @@ export const profile = {
   github: "https://github.com/maruakshay",
   linkedin: "https://linkedin.com/in/akshaymaru61",
   instagramLifts: "https://www.instagram.com/akshaay.lifts/",
+  instagramBuilds: "https://www.instagram.com/akshaay.builds/",
   resume:
     "https://docs.google.com/document/d/1_CcUyc3-QAS77It1ttnfuSSbDVObDvKKjtnvpkNVnwg/export?format=pdf",
   // Paste a Cal.com / Calendly link here and every "Book a call" button
