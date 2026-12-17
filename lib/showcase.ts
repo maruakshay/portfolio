@@ -136,6 +136,17 @@ export const showcase: ShowItem[] = [
     status: "Live",
   },
   {
+    id: "urjournal",
+    title: "urjournal",
+    kind: "Your year, in squares",
+    line: "A colourful year-in-pixels journal. Make a grid for anything, from moods and habits to workouts, colour one square a day and share it with your people.",
+    facts: ["Streaks and badges", "As many grids as you want"],
+    url: "https://ur-journal.vercel.app",
+    domain: "ur-journal.vercel.app",
+    tags: ["products"],
+    status: "Live",
+  },
+  {
     id: "ashwastika",
     title: "Ashwastika Design Studio",
     kind: "Website for a Rajkot design studio",

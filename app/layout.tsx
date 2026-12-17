@@ -45,7 +45,7 @@ export const viewport: Viewport = {
 
 const TITLE = "Akshay Maru | Senior creative AI developer";
 const DESCRIPTION =
-  "I'm Akshay, a senior creative AI developer with six years of shipping AI products: enterprise assistants at JupiterOne, an AI startup I founded and sold, and 13 products of my own, from a 3D city to a food label scanner used by 1 lakh+ people. Available for freelance work.";
+  "I'm Akshay, a senior creative AI developer with six years of shipping AI products: enterprise assistants at JupiterOne, an AI startup I founded and sold, and 14 products of my own, from a 3D city to a food label scanner used by 1 lakh+ people. Available for freelance work.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

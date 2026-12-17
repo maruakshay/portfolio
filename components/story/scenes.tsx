@@ -107,7 +107,7 @@ export function Work() {
   );
 }
 
-/** Scene 02b: the showcase. Six projects ride the Ferris wheel, then all 13. */
+/** Scene 02b: the showcase. Six projects ride the Ferris wheel, then all of them. */
 export function Showcase() {
   return (
     <Scene id="showcase" nav="showcase" className="pt-8 sm:pt-16 lg:pt-16">

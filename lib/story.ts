@@ -111,7 +111,7 @@ export const worlds = {
 
 /** Scene 04: the story so far, rolled like film credits. */
 export const credits = [
-  { years: "2026 — now", role: "Senior creative AI developer", where: "Freelance · 13 products shipped" },
+  { years: "2026 — now", role: "Senior creative AI developer", where: "Freelance · 14 products shipped" },
   { years: "2026", role: "Senior full-stack AI engineer", where: "Commotion" },
   { years: "2025 — 2026", role: "Senior software engineer, AI platform", where: "JupiterOne · Juno, ~45% cheaper" },
   { years: "2023 — 2025", role: "Founder · led a team of 4", where: "Remote Leaps · 40K+ users, acquired" },
