@@ -81,7 +81,7 @@ export default function ChecklistPage() {
                 I run all 25 checks on your real code
               </h2>
               <p className="mt-6 max-w-[54ch] text-[1.08rem] leading-relaxed opacity-85">
-                The Production Trust Audit takes about 1 week and costs $1k–$3k. You get your Trust Score, the 10 most
+                The Production Trust Audit takes about 1 week and costs $3k–$5k. You get your Trust Score, the 10 most
                 important fixes in order of risk, and an estimate of your monthly AI savings. The audit fee counts
                 toward Full-App Hardening.
               </p>

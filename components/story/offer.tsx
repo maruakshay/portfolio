@@ -13,13 +13,13 @@ const STEPS = [
 
 /**
  * Scene 07: the deal. What a client can buy, how long it takes, what it costs
- * and how it starts. The three priced plans sit side by side; the monthly plan
- * (no fixed price yet) is one line under them.
+ * and how it starts. The three project plans sit side by side; the monthly plan
+ * is one line under them.
  */
 export function Offer() {
   const book = callHref();
-  const priced = plans.filter((p) => p.price);
-  const monthly = plans.find((p) => !p.price);
+  const priced = plans.filter((p) => !p.monthly);
+  const monthly = plans.find((p) => p.monthly);
 
   return (
     <section id="offer" data-nav="story" aria-labelledby="offer-title" className="px-6 py-24 sm:px-10 sm:py-32 lg:py-40">
@@ -118,7 +118,7 @@ export function Offer() {
               </p>
             )}
             <p className="mt-1 max-w-[56ch] text-[0.98rem] leading-[1.55] text-ink-muted">
-              {monthly ? `${monthly.includes.slice(0, 2).join(". ")}. Priced on the call.` : null} {availability}
+              {monthly ? `${monthly.includes.slice(0, 2).join(". ")}. ${monthly.price ?? "Priced on the call"}.` : null} {availability}
             </p>
           </div>
           <a href={book} target="_blank" rel="noopener noreferrer" className="link-underline shrink-0 text-[1rem] font-medium text-ink">

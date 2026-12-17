@@ -17,13 +17,18 @@ export interface Plan {
   deliverable?: string;
   cta: string;
   featured?: boolean;
+  /** Ongoing monthly plan: shown as one line under the priced cards. */
+  monthly?: boolean;
 }
+
+// Prices set 2026-12-17 after a market check (US senior AI contractors run
+// about $130–235/hr). Sprint ≈ $90–110/hr; audit stays a low-cost way in.
 
 export const plans: Plan[] = [
   {
     name: "AI Feature Sprint",
-    price: "From $4k",
-    meta: "2–6 weeks · We set the scope on a call",
+    price: "From $9k",
+    meta: "From 2–3 weeks · Most land at $12k–$20k",
     includes: [
       "Chat or voice AI assistants, AI agents with tools and MCP, search on your own data, or automation",
       "Streaming interface in React / Next.js: answers appear word by word, with no spinners",
@@ -33,10 +38,11 @@ export const plans: Plan[] = [
     ],
     deliverable: "A working AI feature for real users, with the code, the documents and a handover.",
     cta: "Plan my feature",
+    featured: true,
   },
   {
     name: "Production Trust Audit",
-    price: "$1k–$3k",
+    price: "$3k–$5k",
     meta: "~1 week · Fixed price",
     includes: [
       "Security review of the web app: auth, permissions, data exposure, secrets and rate limits",
@@ -47,12 +53,11 @@ export const plans: Plan[] = [
     deliverable:
       "A scored report with your Trust Score (0–100 across security, AI cost and reliability), the 10 most important fixes in order of risk, and the monthly savings I estimate. The audit fee counts toward Full-App Hardening.",
     cta: "Book the audit",
-    featured: true,
   },
   {
     name: "Full-App Hardening",
-    price: "$10k",
-    meta: "4–6 weeks · Fixed price · Audit included",
+    price: "From $18k",
+    meta: "4–6 weeks · Scope set after the audit · Audit included",
     includes: [
       "The Trust Audit of the whole app is included. I fix each issue, highest risk first.",
       "App security: auth, permissions, secrets, APIs, rate limits and data access",
@@ -69,7 +74,9 @@ export const plans: Plan[] = [
   },
   {
     name: "Production Partner (monthly)",
+    price: "From $2.5k/month",
     meta: "Ongoing, monthly",
+    monthly: true,
     includes: [
       "I monitor security, cost and AI quality",
       "A monthly report on cost and risk",
