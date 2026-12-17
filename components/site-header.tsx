@@ -5,24 +5,25 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Sun } from "lucide-react";
 
-type NavId = "hey" | "story" | "work" | "chat";
+type NavId = "hey" | "story" | "work" | "showcase" | "chat";
 
 const NAV: { id: NavId; label: string; hash?: string; href?: string }[] = [
   { id: "hey", label: "Hey", hash: "top" },
   { id: "story", label: "Story", hash: "story" },
   { id: "work", label: "Work", hash: "work" },
+  { id: "showcase", label: "Showcase", href: "/showcase" },
   { id: "chat", label: "Chat", href: "/chat" },
 ];
 
 /**
- * One black pill, centred at the top of every page: Hey · Story · Work · Chat.
+ * One black pill, centred at the top of every page: Hey · Story · Work · Showcase · Chat.
  * On the home page the pill follows the scene in view: each section carries
- * data-nav="hey|story|work" and the one nearest the top lights up in sun yellow.
+ * data-nav="hey|story|work|showcase" and the one nearest the top lights up in sun yellow.
  */
 export function SiteHeader() {
   const pathname = usePathname();
   const home = pathname === "/";
-  const [active, setActive] = useState<NavId | null>(home ? "hey" : pathname === "/chat" ? "chat" : null);
+  const [active, setActive] = useState<NavId | null>(home ? "hey" : pathname === "/chat" ? "chat" : pathname === "/showcase" ? "showcase" : null);
 
   useEffect(() => {
     if (!home) return;
@@ -61,7 +62,7 @@ export function SiteHeader() {
                 key={n.id}
                 href={href}
                 aria-current={on ? (n.href ? "page" : "location") : undefined}
-                className={`rounded-full px-3 py-1.5 text-[0.92rem] font-medium tracking-[-0.01em] transition-colors sm:px-4 sm:text-[0.95rem] ${
+                className={`rounded-full px-2.5 py-1.5 text-[0.9rem] font-medium tracking-[-0.01em] transition-colors sm:px-4 sm:text-[0.95rem] ${
                   on ? "bg-sun/20 text-sun" : "text-canvas/70 hover:text-canvas"
                 }`}
               >

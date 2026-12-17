@@ -2,6 +2,10 @@ import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { callHref, profile } from "@/lib/content";
 import { community, credits, nextScene, shots, why } from "@/lib/story";
+import { showcase } from "@/lib/showcase";
+import { Reel } from "@/components/showcase/reel";
+
+const showcaseCount = showcase.length;
 import { Reveal } from "@/components/home/motion";
 import { Viewfinder, type Move } from "./viewfinder";
 import { Clapper } from "./clapper";
@@ -13,7 +17,7 @@ function Scene({
   className = "",
 }: {
   id: string;
-  nav: "hey" | "story" | "work";
+  nav: "hey" | "story" | "work" | "showcase";
   children: ReactNode;
   className?: string;
 }) {
@@ -98,6 +102,45 @@ export function Work() {
           </li>
         ))}
       </ol>
+
+    </Scene>
+  );
+}
+
+/** Scene 02b: the showcase. Six projects ride the Ferris wheel, then all 13. */
+export function Showcase() {
+  return (
+    <Scene id="showcase" nav="showcase" className="pt-8 sm:pt-16 lg:pt-16">
+      <Clapper n="03" slug="EXT. THE FAIRGROUND — GOLDEN HOUR" camera="Ride the wheel" take={String(showcaseCount)} />
+      <Reveal>
+        <h2 className="rack mt-12 max-w-[16ch] text-[clamp(2.6rem,6vw,5.5rem)] font-semibold leading-[0.95] tracking-[-0.055em]">
+          Things I&apos;ve shipped.
+        </h2>
+        <p className="mt-8 max-w-[44ch] text-[1.15rem] leading-[1.6] text-ink/75">
+          A 3D city, a medical bill checker, brain and eye atlases, games and more. Scroll to ride the wheel. Click any
+          frame to open the real thing.
+        </p>
+      </Reveal>
+      <div className="mt-8">
+        <Reel limit={6} filters={false} eager={false} />
+      </div>
+      <Reveal>
+        <a
+          href="/showcase"
+          className="group flex flex-col items-start justify-between gap-6 rounded-[18px] border border-ink/10 bg-white/70 p-8 transition-colors hover:border-ink/30 hover:bg-sun-soft/40 sm:flex-row sm:items-center sm:p-12"
+        >
+          <div>
+            <p className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-ink-faint">Showcase · {showcaseCount} projects</p>
+            <p className="mt-3 text-[clamp(2rem,4vw,3.4rem)] font-semibold leading-[0.98] tracking-[-0.05em] text-ink">
+              See all {showcaseCount}.
+            </p>
+            <p className="mt-3 max-w-[48ch] text-ink-muted">Games, gym software, a food label scanner, brand sites and more, with filters.</p>
+          </div>
+          <span className="inline-flex size-16 shrink-0 items-center justify-center rounded-full bg-ink text-sun transition-transform duration-300 group-hover:rotate-45">
+            <ArrowUpRight className="size-7" aria-hidden />
+          </span>
+        </a>
+      </Reveal>
     </Scene>
   );
 }
@@ -106,7 +149,7 @@ export function Work() {
 export function Credits() {
   return (
     <Scene id="credits" nav="story">
-      <Clapper n="04" slug="Montage — six years" camera="Slow roll" />
+      <Clapper n="05" slug="Montage — six years" camera="Slow roll" />
       <ol className="mx-auto mt-24 max-w-3xl space-y-16 text-center sm:mt-32 sm:space-y-20">
         {credits.map((c, i) => (
           <Reveal as="li" key={c.where} delay={i * 0.05}>
@@ -126,7 +169,7 @@ export function Credits() {
 export function Community() {
   return (
     <Scene id="community" nav="story" className="bg-[linear-gradient(180deg,transparent,#fff7d6_30%,#fff7d6_70%,transparent)]">
-      <Clapper n="05" slug={community.slug} camera={community.camera} />
+      <Clapper n="06" slug={community.slug} camera={community.camera} />
       <Reveal>
         <h2 className="rack mt-12 text-[clamp(2.6rem,6vw,5.5rem)] font-semibold leading-[0.95] tracking-[-0.055em]">
           {community.title[0]}
@@ -187,7 +230,7 @@ export function NextScene() {
       <section id="next" className="relative isolate overflow-hidden px-6 pb-24 pt-32 sm:px-10 sm:pb-32 sm:pt-48">
         <div aria-hidden className="sun-wash absolute inset-x-0 bottom-0 -z-10 h-[90%] rotate-180" />
         <div className="mx-auto max-w-6xl">
-          <Clapper n="06" slug={nextScene.slug} camera="Your call" />
+          <Clapper n="07" slug={nextScene.slug} camera="Your call" />
           <Reveal>
             <h2 className="rack mt-12 text-[clamp(3rem,9vw,8rem)] font-semibold leading-[0.9] tracking-[-0.06em]">
               {nextScene.title[0]}
@@ -210,7 +253,7 @@ export function NextScene() {
       <footer className="px-6 pb-12 sm:px-10">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 border-t border-ink/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-ink-faint">
-            Fade out. · {profile.name} · Freelance features, apps &amp; security
+            Fade out. · {profile.name} · Senior creative AI developer
           </p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[0.95rem] text-ink-muted">
             <li><a className="link-underline hover:text-ink" href={`mailto:${profile.email}`}>Email</a></li>

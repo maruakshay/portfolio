@@ -3,7 +3,7 @@ import { MarkSvg } from "@/lib/brand";
 import { C, OG_SIZE, SUN_WASH, ogFonts } from "@/lib/og";
 
 export const alt =
-  "Akshay Maru, freelancer: I build AI features, apps and security, so people have something good to gather around.";
+  "Akshay Maru, senior creative AI developer: six years shipping AI products, from enterprise assistants to 3D worlds.";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
@@ -32,14 +32,14 @@ export default async function OpengraphImage() {
             <span style={{ fontFamily: "Plex Mono", fontSize: 20, letterSpacing: 3, color: C.muted }}>FADE IN:</span>
           </div>
           <span style={{ fontFamily: "Plex Mono", fontSize: 19, letterSpacing: 2.5, color: C.muted }}>
-            FREELANCE · FEATURES · APPS · SECURITY
+            CREATIVE AI DEVELOPER · SENIOR · 6 YEARS
           </span>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", flexDirection: "column", padding: "0 64px", fontSize: 40, lineHeight: 1.2, letterSpacing: -1.2 }}>
-            <span style={{ color: "rgba(20,20,20,0.45)" }}>Hey! I&apos;m Akshay, a freelancer.</span>
-            <span style={{ color: "rgba(20,20,20,0.75)" }}>I build features, apps and security.</span>
+            <span style={{ color: "rgba(20,20,20,0.45)" }}>Hey! I&apos;m Akshay, a senior creative AI developer.</span>
+            <span style={{ color: "rgba(20,20,20,0.75)" }}>Six years shipping AI people use.</span>
           </div>
           <span
             style={{

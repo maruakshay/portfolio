@@ -120,7 +120,7 @@ export function TwoWorlds() {
   return (
     <section id="worlds" data-nav="story" aria-labelledby="worlds-title" className="pt-32 sm:pt-48">
       <div className="mx-auto max-w-6xl px-6 sm:px-10">
-        <Clapper n="03" slug={worlds.slug} camera="Split screen" />
+        <Clapper n="04" slug={worlds.slug} camera="Split screen" />
         <Reveal>
         <h2
           id="worlds-title"
