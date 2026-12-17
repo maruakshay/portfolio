@@ -5,7 +5,7 @@ export const siteUrl = "https://akshay-portfolio-zeta.vercel.app";
 
 export const profile = {
   name: "Akshay Maru",
-  role: "Freelance AI Engineer & Content Creator",
+  role: "Senior Creative AI Developer · Freelance",
   statementLead:
     "I don't build demos. I build AI your customers rely on for years.",
   statementRest:

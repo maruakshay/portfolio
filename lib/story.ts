@@ -1,16 +1,17 @@
 // The home page is shot like a film: each section is a scene with a slugline,
 // a camera direction and a b-roll clip. The film look is only the style. Akshay
-// is a freelancer who builds features, apps and security, and the copy says so.
+// is a senior creative AI developer (freelance): six years shipping AI products,
+// plus the 3D worlds, games and tools he builds. The copy says so, with proof.
 // Every fact traces to lib/content.ts or lib/instagram.ts. No invented numbers.
 //
 // B-roll clips are HyperFrames compositions in /broll/<name>/index.html,
 // rendered to /public/broll/<name>.mp4 (see broll/README.md).
 
 export const opening = {
-  hello: "Hey! I'm Akshay, a freelancer.",
-  line: "I build features, apps and security, so people have something good to gather around.",
+  hello: "Hey! I'm Akshay, a senior creative AI developer.",
+  line: "Six years shipping AI that people use, from enterprise assistants to 3D worlds in the browser.",
   /** Small credit line in the corner of the opening shot. */
-  billing: ["Freelance", "Features", "Apps", "Security"],
+  billing: ["Creative AI developer", "Senior", "6 years", "Freelance"],
   name: ["Akshay", "Maru"],
 };
 
@@ -49,10 +50,10 @@ export const shots: Shot[] = [
     take: "Take 1",
     camera: "Low angle, tilt up",
     lens: "35mm · low angle",
-    title: "Features",
-    line: "AI features inside real products. Chat that streams, search on your own data, agents that use tools.",
+    title: "AI features",
+    line: "AI inside real products, built to senior standards. Chat that streams, search on your own data, agents that use tools, with evals and guardrails behind them.",
     credit: "Juno at JupiterOne",
-    proof: "Support cases solved 35% faster, with answers that stream in as you type.",
+    proof: "Cut LLM costs by ~45% and latency by 25–40% for JupiterOne's enterprise AI assistant, across 20+ React microfrontends.",
     href: "https://www.jupiterone.com/",
     hrefLabel: "jupiterone.com",
   },
@@ -62,8 +63,8 @@ export const shots: Shot[] = [
     take: "Take 3",
     camera: "Slow dolly in",
     lens: "50mm · f/2.8",
-    title: "Apps",
-    line: "Whole apps, from the first screen to the model behind it. Free and open where I can.",
+    title: "Creative apps",
+    line: "Whole products, from the first sketch to the model behind it. A 3D city with live traffic, a brain you can zoom into, a scanner 1 lakh+ people use.",
     credit: "miii-cli",
     proof: "An AI coding agent that tests its own work. 56 public releases, any model, free.",
     href: "https://miii.in/",
@@ -93,7 +94,7 @@ export const worlds = {
     camera: "Locked off, tripod",
     lens: "50mm · f/4",
     title: "By day, I build for your product.",
-    body: "Features, apps and security for teams who need AI they can trust. Planned, tested, shipped.",
+    body: "AI features, creative apps and security for teams who need AI they can trust. Planned, tested, shipped, with six years of senior work behind it.",
     items: ["Juno at JupiterOne", "miii-cli", "mii-ai-security"],
   },
   play: {
@@ -110,10 +111,12 @@ export const worlds = {
 
 /** Scene 04: the story so far, rolled like film credits. */
 export const credits = [
-  { years: "2026 — now", role: "Freelance AI engineer", where: "Features, apps & security" },
+  { years: "2026 — now", role: "Senior creative AI developer", where: "Freelance · 13 products shipped" },
   { years: "2026", role: "Senior full-stack AI engineer", where: "Commotion" },
-  { years: "2025 — 2026", role: "Senior LLM engineer", where: "JupiterOne · built Juno" },
-  { years: "2023 — 2025", role: "Founder", where: "Remote Leaps · 40K+ users, acquired" },
+  { years: "2025 — 2026", role: "Senior software engineer, AI platform", where: "JupiterOne · Juno, ~45% cheaper" },
+  { years: "2023 — 2025", role: "Founder · led a team of 4", where: "Remote Leaps · 40K+ users, acquired" },
+  { years: "2023", role: "Senior software developer", where: "Virtual Internships · 25,000+ interns" },
+  { years: "2020 — 2023", role: "Software developer", where: "Rapid Innovation and earlier" },
 ];
 
 /** Scene 05: the community the work is for. */
@@ -133,5 +136,5 @@ export const community = {
 export const nextScene = {
   slug: "INT. YOUR PRODUCT — NEXT",
   title: ["Let's build", "the next scene."],
-  body: "Need a feature, an app, or AI you can trust? Tell me what you need. I build it with you, as your freelancer.",
+  body: "Need an AI feature, a whole product, or something nobody has built yet? Bring the idea. I design it, build it and ship it, with six years of senior experience behind it.",
 };

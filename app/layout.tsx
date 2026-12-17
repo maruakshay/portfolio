@@ -43,9 +43,9 @@ export const viewport: Viewport = {
   themeColor: "#fffdf6",
 };
 
-const TITLE = "Akshay Maru, freelancer | AI features, apps & security";
+const TITLE = "Akshay Maru | Senior creative AI developer";
 const DESCRIPTION =
-  "I'm Akshay, a freelancer. I build AI features, apps and security, so people have something good to gather around. Ex-JupiterOne, founder of an acquired AI SaaS, and I share what I build for fun on @akshaay.builds.";
+  "I'm Akshay, a senior creative AI developer with six years of shipping AI products: enterprise assistants at JupiterOne, an AI startup I founded and sold, and 13 products of my own, from a 3D city to a food label scanner used by 1 lakh+ people. Available for freelance work.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -58,6 +58,8 @@ export const metadata: Metadata = {
   keywords: [
     "Akshay Maru",
     "AI production engineer",
+    "Creative AI developer",
+    "Senior AI developer",
     "Freelance AI engineer",
     "AI app security audit",
     "OWASP LLM Top 10",

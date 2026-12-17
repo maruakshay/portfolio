@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Akshay Maru — AI Production Engineer",
+    name: "Akshay Maru — Senior Creative AI Developer",
     short_name: "Akshay Maru",
-    description: "Freelance AI engineer. I don't build demos. I build AI your customers rely on for years.",
+    description: "Senior creative AI developer. Six years shipping AI products, from enterprise assistants to 3D worlds.",
     start_url: "/",
     display: "standalone",
     background_color: "#fffdf6",

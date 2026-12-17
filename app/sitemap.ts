@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
+    { url: `${siteUrl}/showcase`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${siteUrl}/checklist`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteUrl}/brands`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${siteUrl}/cerebral-palsy`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
