@@ -87,6 +87,16 @@ export const plans: Plan[] = [
   },
 ];
 
+/**
+ * Founding-client offer, shown above the plans. Lower `spotsLeft` by one each
+ * time a client takes it; at 0 the banner hides itself.
+ */
+export const foundingOffer = {
+  spotsLeft: 3,
+  discount: "30% off",
+  ask: "a short testimonial and permission to write up the project as a case study",
+};
+
 export interface Testimonial {
   quote: string;
   name: string;

@@ -1,6 +1,6 @@
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight, Check, Sparkles } from "lucide-react";
 import { callHref } from "@/lib/content";
-import { availability, plans } from "@/lib/offer";
+import { availability, foundingOffer, plans } from "@/lib/offer";
 import { Reveal } from "@/components/home/motion";
 import { Clapper } from "./clapper";
 
@@ -46,6 +46,27 @@ export function Offer() {
             </Reveal>
           ))}
         </ol>
+
+        {foundingOffer.spotsLeft > 0 && (
+          <Reveal className="mt-10 flex flex-col gap-4 rounded-[20px] bg-sun-soft p-6 ring-1 ring-sun-deep/40 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+            <div className="flex gap-4">
+              <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-ink text-sun">
+                <Sparkles className="size-5" aria-hidden />
+              </span>
+              <div>
+                <p className="text-[1.15rem] font-semibold tracking-[-0.02em] text-ink">
+                  Founding clients: {foundingOffer.discount} any plan.
+                </p>
+                <p className="mt-1 max-w-[60ch] text-[0.98rem] leading-[1.55] text-ink/75">
+                  For my next {foundingOffer.spotsLeft} clients, in return for {foundingOffer.ask}.
+                </p>
+              </div>
+            </div>
+            <span className="shrink-0 self-start rounded-full bg-ink px-4 py-2 font-mono text-[0.75rem] uppercase tracking-[0.12em] text-sun sm:self-center">
+              {foundingOffer.spotsLeft} {foundingOffer.spotsLeft === 1 ? "spot" : "spots"} left
+            </span>
+          </Reveal>
+        )}
 
         <ul className="mt-10 grid items-stretch gap-6 lg:grid-cols-3">
           {priced.map((p, i) => {
