@@ -45,6 +45,7 @@ One signature move per scene, quiet reveals everywhere else.
 - Reveal: rise 18px + fade, 0.55s, `cubic-bezier(.25,1,.5,1)`, stagger ≤ .05s.
 - Rack focus on scene titles: blur 4px → 0 over 0.6s, once. Headlines must never stay soft.
 - Scribble draws once over the "A". Clapper snaps once.
+- Icons (Lucide, app/globals.css "Icon motion"): arrows nudge toward where they go on hover/focus, X turns, search wiggles, the nav sun spins slowly, check marks draw in on reveal, the offer's UsersRound group pops in. Use individual `translate`/`rotate` properties so they stack with Tailwind classes.
 - Everything stops for `prefers-reduced-motion`; content is visible without JS.
 
 ## 8. Nav

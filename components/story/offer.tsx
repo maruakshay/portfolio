@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, Sparkles } from "lucide-react";
+import { ArrowUpRight, Check, UsersRound } from "lucide-react";
 import { callHref } from "@/lib/content";
 import { availability, foundingOffer, plans } from "@/lib/offer";
 import { Reveal } from "@/components/home/motion";
@@ -50,8 +50,8 @@ export function Offer() {
         {foundingOffer.spotsLeft > 0 && (
           <Reveal className="mt-10 flex flex-col gap-4 rounded-[20px] bg-sun-soft p-6 ring-1 ring-sun-deep/40 sm:flex-row sm:items-center sm:justify-between sm:p-7">
             <div className="flex gap-4">
-              <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-ink text-sun">
-                <Sparkles className="size-5" aria-hidden />
+              <span className="icon-badge inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-ink text-sun">
+                <UsersRound className="size-5" aria-hidden />
               </span>
               <div>
                 <p className="text-[1.15rem] font-semibold tracking-[-0.02em] text-ink">
