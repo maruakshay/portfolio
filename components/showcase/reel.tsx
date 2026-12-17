@@ -12,14 +12,8 @@ import {
   type MotionValue,
 } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
-import { SHOW_TAGS, showcase, type ShowItem, type ShowTag } from "@/lib/showcase";
+import { SHOW_TAGS, STATUS_STYLE, showcase, type ShowItem, type ShowTag } from "@/lib/showcase";
 
-const STATUS_STYLE: Record<ShowItem["status"], string> = {
-  Live: "bg-[#e7f8ee] text-[#16794a]",
-  Prototype: "bg-[#e9ecff] text-[#3446c9]",
-  "Coming soon": "bg-sun-soft text-[#8a6400]",
-  Client: "bg-canvas-shade text-ink",
-};
 
 /** The browser window each screenshot sits in. */
 function Frame({ item, priority, sizes }: { item: ShowItem; priority?: boolean; sizes: string }) {

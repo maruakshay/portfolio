@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { callHref, profile } from "@/lib/content";
 import { community, credits, nextScene, shots, why } from "@/lib/story";
 import { showcase } from "@/lib/showcase";
-import { Reel } from "@/components/showcase/reel";
+import { ShowcaseGrid } from "@/components/showcase/grid";
 
 const showcaseCount = showcase.length;
 import { Reveal } from "@/components/home/motion";
@@ -108,24 +108,24 @@ export function Work() {
   );
 }
 
-/** Scene 02b: the showcase. Six projects ride the Ferris wheel, then all of them. */
+/** Scene 03: the showcase. Six projects in a grid, then a link to all of them. */
 export function Showcase() {
   return (
     <Scene id="showcase" nav="showcase" className="pt-8 sm:pt-16 lg:pt-16">
-      <Clapper n="03" slug="EXT. THE FAIRGROUND — GOLDEN HOUR" take={String(showcaseCount)} />
+      <Clapper n="03" slug="EXT. THE SHOWROOM — GOLDEN HOUR" take={String(showcaseCount)} />
       <Reveal>
         <h2 className="rack mt-12 max-w-[16ch] text-[clamp(2.6rem,6vw,5.5rem)] font-semibold leading-[0.95] tracking-[-0.055em]">
           Things I&apos;ve shipped.
         </h2>
         <p className="mt-8 max-w-[44ch] text-[1.15rem] leading-[1.6] text-ink/75">
-          A 3D city, a medical bill checker, brain and eye atlases, games and more. Scroll to ride the wheel. Click any
-          frame to open the real thing.
+          A 3D city, a medical bill checker, brain and eye atlases, games and more. Click any one to open the real
+          thing.
         </p>
       </Reveal>
-      <div className="mt-8">
-        <Reel limit={6} filters={false} eager={false} />
+      <div className="mt-16 sm:mt-20">
+        <ShowcaseGrid limit={6} />
       </div>
-      <Reveal>
+      <Reveal className="mt-20 sm:mt-24">
         <a
           href="/showcase"
           className="group flex flex-col items-start justify-between gap-6 rounded-[18px] border border-ink/10 bg-white/70 p-8 transition-colors hover:border-ink/30 hover:bg-sun-soft/40 sm:flex-row sm:items-center sm:p-12"

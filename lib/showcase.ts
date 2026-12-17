@@ -15,6 +15,14 @@ export const SHOW_TAGS: { id: ShowTag | "all"; label: string }[] = [
 
 export type ShowStatus = "Live" | "Prototype" | "Coming soon" | "Client";
 
+/** Badge colours per status (Tailwind classes). Shared by the reel and the grid. */
+export const STATUS_STYLE: Record<ShowStatus, string> = {
+  Live: "bg-[#e7f8ee] text-[#16794a]",
+  Prototype: "bg-[#e9ecff] text-[#3446c9]",
+  "Coming soon": "bg-sun-soft text-[#8a6400]",
+  Client: "bg-canvas-shade text-ink",
+};
+
 export interface ShowItem {
   id: string;
   title: string;
