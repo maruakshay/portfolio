@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 /** How the "camera" moves as the shot scrolls into frame. */
 export type Move = "tilt" | "dolly" | "crane" | "pull";
@@ -19,7 +19,6 @@ export function Viewfinder({
   label,
   camera,
   take,
-  lens,
   move = "dolly",
   className = "",
 }: {
@@ -34,7 +33,7 @@ export function Viewfinder({
   const wrap = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const reduce = useReducedMotion();
-  const [tc, setTc] = useState("00:00:00");
+  const tc = useRef<HTMLSpanElement>(null);
 
   const { scrollYProgress } = useScroll({ target: wrap, offset: ["start end", "center center"] });
   // The frame itself never grows past full width (that made phones sway
@@ -54,7 +53,10 @@ export function Viewfinder({
       { threshold: 0.25 },
     );
     io.observe(v);
-    const tick = () => setTc(`00:${pad(v.currentTime)}:${pad((v.currentTime % 1) * 30)}`);
+    // Written straight to the DOM: no React render on every frame of video.
+    const tick = () => {
+      if (tc.current) tc.current.textContent = `00:${pad(v.currentTime)}:${pad((v.currentTime % 1) * 30)}`;
+    };
     v.addEventListener("timeupdate", tick);
     return () => {
       io.disconnect();
@@ -88,7 +90,7 @@ export function Viewfinder({
           <span className="vf-corner bottom-4 left-4 border-b-2 border-l-2" />
           <span className="vf-corner bottom-4 right-4 border-b-2 border-r-2" />
           <span className="absolute left-8 top-7 flex items-center gap-2 rounded-full bg-ink/80 px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-[0.1em] text-canvas backdrop-blur">
-            <span className="rec-dot" /> Rec · {tc}
+            <span className="rec-dot" /> Rec · <span ref={tc}>00:00:00</span>
           </span>
           <span className="absolute right-8 top-7 hidden rounded-full bg-ink/80 px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-[0.1em] text-sun backdrop-blur sm:inline">
             {take}
@@ -98,7 +100,6 @@ export function Viewfinder({
       <p className="mt-4 flex items-center gap-3 font-mono text-[0.7rem] uppercase tracking-[0.1em] text-ink-faint">
         <span className="h-px w-6 bg-ink/30" aria-hidden />
         B-roll · {camera}
-        {lens && <span className="text-ink/35">· {lens}</span>}
       </p>
     </div>
   );

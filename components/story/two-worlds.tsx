@@ -118,9 +118,9 @@ export function TwoWorlds() {
   const bridge = useTransform(scrollYProgress, [0.62, 0.78], [0, 1]);
 
   return (
-    <section id="worlds" data-nav="story" aria-labelledby="worlds-title" className="pt-32 sm:pt-48">
+    <section id="worlds" data-nav="story" aria-labelledby="worlds-title" className="pt-16 sm:pt-24">
       <div className="mx-auto max-w-6xl px-6 sm:px-10">
-        <Clapper n="04" slug={worlds.slug} camera="Split screen" />
+        <Clapper n="04" slug={worlds.slug} />
         <Reveal>
         <h2
           id="worlds-title"
@@ -145,7 +145,7 @@ export function TwoWorlds() {
 
       {/* Wide screens: sticky wipe into a split screen */}
       {!reduce && (
-        <div ref={ref} className="relative mt-20 hidden h-[260vh] lg:block">
+        <div ref={ref} className="relative mt-20 hidden h-[200vh] lg:block">
           <div className="sticky top-0 h-[100svh] overflow-hidden">
             <div className="absolute inset-0 grid grid-cols-2">
               <div className="col-span-1">

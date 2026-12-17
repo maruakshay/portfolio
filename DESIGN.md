@@ -1,31 +1,54 @@
 ---
 name: Akshay Maru Portfolio
-description: "Paper Robot" — warm paper, thin dark guides, and a boxy ceramic robot built in three.js. Freelance-first, creator-second.
+description: "Sun film" — a light page shot like a short film. Senior creative AI developer, freelance. Proof first, one action everywhere.
 colors:
-  paper: "#efece6"
+  canvas: "#fffdf6"
   ink: "#141414"
-  dim: "rgba(20,20,20,.5)"
-  guide: "rgba(20,20,20,.09)"
-  brand-gradient: "conic-gradient(from 200deg, #ffb347, #ff8a3d 18%, #ff5a5f 34%, #ff3d8b 50%, #ff5a5f 66%, #ff8a3d 82%, #ffb347)"
-  accent-text: "#c2410c (token: volt; AA on paper)"
+  ink-muted: "rgba(20,20,20,.66)"
+  ink-faint: "rgba(20,20,20,.48) — labels only, never sentences"
+  sun: "#ffd43b — the one colour: CTAs, highlights, the active nav item"
 typography:
-  sans: "Schibsted Grotesk (variable), 400 for headlines"
-  mono: "IBM Plex Mono 300/400/500, uppercase, 0.04–0.06em, every small label"
-  serif: "Instrument Serif italic, inner pages only (taglines, the one human word)"
-  script: "Yellowtail, header wordmark only"
+  sans: "Inter Tight, 500–600, tight tracking, for everything a person reads"
+  mono: "IBM Plex Mono uppercase, film labels (sluglines, years, timecode)"
+  poster/serif: "Anton, Source Serif 4: inner pages only, not preloaded"
 ---
 
-# Design System: "Paper Robot"
+# Design System: "Sun film" (2026-12)
 
 ## 1. North star
 
-Within five seconds a visitor knows: this person builds AI products, is open for freelance work, and makes content. The robot makes it memorable; the copy makes it clear.
+In five seconds a visitor knows: senior creative AI developer, six years, open for freelance, and where to book a call. The film is the style, not the message. If a film detail ever competes with a fact, the fact wins.
 
-## 2. Layout
+## 2. Page order (app/page.tsx)
 
-- Three fixed 1px guides at 17%, 50%, 83% (`--col: 17%`). Outer guides hide under 900px.
-- Fixed chrome (`components/site-header.tsx`, styles in `app/globals.css`): 30px announcement bar that slides away after 40px of scroll or on ×, plus a 52px blurred-paper nav (`17% 1fr 12% 17%`).
-- Home (`components/landing/`): Intro → Services → Content are transparent 100vh stages over the robot; Work and Contact are solid paper sheets that cover it. A right rail labels the current section; its MENU opens the ⌘K palette.
+Opening (name, one-line pitch, **Book a call** + See the work) → 01 Credits (the résumé, as a call sheet) → 02 Work (three shots with b-roll) → 03 Showcase (Ferris wheel) → 04 Two worlds (sticky wipe) → 05 Why → 06 Community → 07 Next scene (CTA). Proof comes before feelings: the "why" lands after the visitor has seen the work.
+
+## 4. Colour
+
+Canvas and ink do the work. Sun yellow is for the CTA, highlights under one or two words, and the active nav item. Body copy is ink or ink-muted; ink-faint is for small mono labels only.
+
+## 5. Type
+
+One family carries the page (Inter Tight). Size makes the hierarchy: the name is the only element at 18vw+, scene titles clamp to ~5.5rem, body 1.1–1.2rem. Mono labels at 0.7rem+, never below.
+
+## 6. Film language (use sparingly)
+
+- Clapperboard: scene number, take, roll and the slugline. No camera/lens lines.
+- Viewfinder over b-roll: corner brackets, REC + timecode, take. The timecode writes to the DOM directly (no React render per frame).
+- Letterbox bars close in as the opening leaves, desktop only, max 7vh.
+- Cut wipe in Two worlds (200vh sticky on lg+; stacked on phones).
+
+## 7. Motion
+
+One signature move per scene, quiet reveals everywhere else.
+- Reveal: rise 18px + fade, 0.55s, `cubic-bezier(.25,1,.5,1)`, stagger ≤ .05s.
+- Rack focus on scene titles: blur 4px → 0 over 0.6s, once. Headlines must never stay soft.
+- Scribble draws once over the "A". Clapper snaps once.
+- Everything stops for `prefers-reduced-motion`; content is visible without JS.
+
+## 8. Nav
+
+One black pill on every page: sun icon (home) · Story · Work · Showcase · Chat · **Book a call** (sun pill; "Book" on phones).
 
 ## 3. The town (`components/game/`) — replaces the robot as of 2026-11-16
 
@@ -39,22 +62,3 @@ Within five seconds a visitor knows: this person builds AI products, is open for
 - Fights (`FIGHTS`, `FOES`, `BOSS` in `lib/game-data.ts`; `components/game/combat.ts`): five laser-fence walls block the street. Walk up and the foes behind come out (Bugs, Scope Creep, Flaky Tests, Merge Conflicts, Hallucinations, Prompt Injections); beat them all and the wall drops. left-click / J shoots, Q sends the companion AI as a homing shot, Space jumps shots and shockwaves. Every stage adds power and HP. Knocked out = reboot south of the wall. With all 14 medals the boss wall opens and **The Black Box** wakes in an arena in front of the AI Core: slam + shockwave, orb volleys, charges, summons at 66% / 33%; armoured except while dazed. Beating it opens the Core. Progress persists in `am:town:fights:v1`.
 - `engine.ts`: input (WASD/arrows, Shift, Space, E), collisions, follow camera, companion orb, effects. `town.tsx` is the React HUD, panels, minimap, win screen and the mobile card. Progress persists in localStorage (`am:town:medals:v1`).
 
-## 3b. The old robot (removed)
-
-three.js 0.160 (pinned), RoundedBoxGeometry + RoomEnvironment. Scroll (`p = scrollY / innerHeight`, 0–2, smoothed 8%/frame) blends Intro (full body on a pedestal, head tilted left) to a head close-up for Services and Content. The face shows two blinking eyes, then a play mark once p > 1.55 (Content). Pointer adds parallax and head tracking. Rendering stops once the solid sheets cover the stage.
-
-## 4. Colour
-
-Paper and ink do almost all the work. The brand gradient is decorative only: headline box outlines, the logo, the Hire me border, the robot's face ring. Never put text in gradient except the tiny "Now:" label. Text accents use `volt` (#c2410c), which passes AA on paper.
-
-## 5. Type
-
-Schibsted Grotesk 400 for headlines, set large and quiet. IBM Plex Mono uppercase for labels, buttons, meta. Headline lines sit in 2px gradient-outlined boxes; the first has its bottom-right corner cut at 45°.
-
-## 6. Brand mark (2026-11-16)
-
-- **The AM mark:** an "A" and "M" drawn as one gradient stroke on an ink tile; the letters read as rooftops, and the pink dot above the M is the companion AI. Geometry lives in `LOGO` in `lib/brand.tsx` (`MarkSvg`), copied in `app/icon.svg`, drawn on canvas for the welcome arch in `components/game/world.ts`. Used in the header, footer (`Monogram`), game HUD, title card and mobile card. It replaces the old text wordmark and the "@" icon.
-
-## 7. Motion
-
-Reveal: `.rv` blocks rise 26px and fade in over 1s (`cubic-bezier(.2,.7,.2,1)`), staggered .1s. Tab strip slides every 2.4s. Channel swap fades out with a 10px drop over .45s. Everything respects `prefers-reduced-motion`.

@@ -11,7 +11,8 @@ export const opening = {
   hello: "Hey! I'm Akshay, a senior creative AI developer.",
   line: "Six years shipping AI that people use, from enterprise assistants to 3D worlds in the browser.",
   /** Small credit line in the corner of the opening shot. */
-  billing: ["Creative AI developer", "Senior", "6 years", "Freelance"],
+  billing: ["Open for freelance", "2026"],
+  cta: "Book a free 20-minute call",
   name: ["Akshay", "Maru"],
 };
 
@@ -22,7 +23,7 @@ export const why = {
   lines: ["I build things.", "Why?"],
   answer:
     "Because I want to build a community. People who learn, share and help each other. And I want to leave something that works for them: tools they can use, guides they can trust, a story they can see themselves in.",
-  note: "Everything below is one of those things.",
+  note: "Everything above is one of those things.",
 };
 
 export type ReelId = "features" | "apps" | "security" | "community" | "builds";

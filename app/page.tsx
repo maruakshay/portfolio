@@ -4,8 +4,8 @@ import { Community, Credits, NextScene, Showcase, Why, Work } from "@/components
 import { TwoWorlds } from "@/components/story/two-worlds";
 
 // The home page is shot like a short film (the style, not his job: Akshay is a
-// senior creative AI developer, freelance). Scenes: opening, why he builds,
-// what he creates, the showcase (Ferris wheel), two worlds (work / play), credits, community, next scene.
+// senior creative AI developer, freelance). Proof first: opening, credits (the
+// résumé), what he creates, the showcase, two worlds, why he builds, community, next scene.
 export default function Home() {
   return (
     <>
@@ -18,11 +18,11 @@ export default function Home() {
       <SiteHeader />
       <main>
         <Opening />
-        <Why />
+        <Credits />
         <Work />
         <Showcase />
         <TwoWorlds />
-        <Credits />
+        <Why />
         <Community />
       </main>
       <NextScene />

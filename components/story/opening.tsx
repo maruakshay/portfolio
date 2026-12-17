@@ -2,6 +2,8 @@
 
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { callHref } from "@/lib/content";
 import { opening } from "@/lib/story";
 
 /** A loose hand-drawn loop and a tick, drawn over the first letter. */
@@ -40,7 +42,9 @@ export function Opening() {
   const nameScale = useTransform(scrollYProgress, [0, 1], [1, 1.04]);
   const nameY = useTransform(scrollYProgress, [0, 1], ["0%", "-18%"]);
   // Letterbox: as the opening leaves, black bars close in to a 2.39:1 frame.
-  const bars = useTransform(scrollYProgress, [0.05, 0.6], ["0vh", "11vh"]);
+  // Starts late and stays thin, so it never covers the name on a phone.
+  const bars = useTransform(scrollYProgress, [0.25, 0.75], ["0vh", "7vh"]);
+  const book = callHref();
 
   return (
     <section
@@ -59,8 +63,8 @@ export function Opening() {
       <motion.div aria-hidden style={{ y: reduce ? undefined : sunY }} className="flare pointer-events-none absolute left-1/2 top-[14vh] -z-10 h-[3px] w-[70vw] -translate-x-1/2" />
       {!reduce && (
         <>
-          <motion.div aria-hidden style={{ height: bars }} className="pointer-events-none absolute inset-x-0 top-0 z-10 bg-ink" />
-          <motion.div aria-hidden style={{ height: bars }} className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-ink" />
+          <motion.div aria-hidden style={{ height: bars }} className="pointer-events-none absolute inset-x-0 top-0 z-10 hidden bg-ink sm:block" />
+          <motion.div aria-hidden style={{ height: bars }} className="pointer-events-none absolute inset-x-0 bottom-0 z-10 hidden bg-ink sm:block" />
         </>
       )}
 
@@ -69,21 +73,29 @@ export function Opening() {
         style={{ animationDelay: "0.4s" }}
       >
         {opening.billing.join(" · ")}
-        <br />
-        <span className="text-ink/35">2.39 : 1 · 35mm · now showing</span>
       </p>
 
       <p className="fade-rise absolute left-6 top-24 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink/50 sm:left-10 sm:top-28">
         Fade in:
       </p>
 
-      <div className="px-6 sm:px-10">
+      <div className="flex flex-col gap-8 px-6 sm:px-10 lg:flex-row lg:items-end lg:justify-between">
         <p
-          className="fade-rise max-w-[30ch] text-[clamp(1.35rem,2.4vw,2.2rem)] font-medium leading-[1.25] tracking-[-0.025em] text-ink/45"
+          className="fade-rise max-w-[30ch] text-[clamp(1.35rem,2.4vw,2.2rem)] font-medium leading-[1.25] tracking-[-0.025em] text-ink"
           style={{ animationDelay: "0.2s" }}
         >
-          {opening.hello} <span className="text-ink/70">{opening.line}</span>
+          {opening.hello} <span className="text-ink/60">{opening.line}</span>
         </p>
+        <div className="fade-rise flex flex-wrap items-center gap-x-6 gap-y-4" style={{ animationDelay: "0.45s" }}>
+          <a href={book} target="_blank" rel="noopener noreferrer" className="btn-notch">
+            {opening.cta}
+            <ArrowUpRight className="size-4" aria-hidden />
+          </a>
+          <a href="#work" className="link-underline inline-flex items-center gap-1.5 text-[1rem] font-medium text-ink">
+            See the work
+            <ArrowDown className="size-4" aria-hidden />
+          </a>
+        </div>
       </div>
 
       <motion.h1

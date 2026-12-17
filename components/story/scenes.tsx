@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { callHref, profile } from "@/lib/content";
@@ -22,7 +23,7 @@ function Scene({
   className?: string;
 }) {
   return (
-    <section id={id} data-nav={nav} className={`px-6 py-32 sm:px-10 sm:py-48 lg:py-56 ${className}`}>
+    <section id={id} data-nav={nav} className={`px-6 py-24 sm:px-10 sm:py-32 lg:py-40 ${className}`}>
       <div className="mx-auto max-w-6xl">{children}</div>
     </section>
   );
@@ -31,8 +32,8 @@ function Scene({
 /** Scene 01: the why. Big type, lots of air, one answer. */
 export function Why() {
   return (
-    <Scene id="story" nav="story">
-      <Clapper n="01" slug={why.slug} camera={why.camera} />
+    <Scene id="why" nav="story">
+      <Clapper n="05" slug={why.slug} />
       <Reveal delay={0.05}>
         <h2 className="rack mt-16 text-[clamp(3rem,9vw,8rem)] font-semibold leading-[0.9] tracking-[-0.06em]">
           {why.lines[0]}
@@ -58,15 +59,15 @@ const MOVES: Record<string, Move> = { features: "tilt", apps: "dolly", security:
 /** Scene 02: what I create. One shot per craft, each with its b-roll. */
 export function Work() {
   return (
-    <Scene id="work" nav="work" className="pt-8 sm:pt-16 lg:pt-16">
-      <Clapper n="02" slug="INT. THE WORKSHOP — DAY" camera="Three shots" take="3" />
+    <Scene id="work" nav="work">
+      <Clapper n="02" slug="INT. THE WORKSHOP — DAY" take="3" />
       <Reveal>
         <h2 className="rack mt-12 max-w-[16ch] text-[clamp(2.6rem,6vw,5.5rem)] font-semibold leading-[0.95] tracking-[-0.055em]">
           What I create.
         </h2>
       </Reveal>
 
-      <ol className="mt-28 space-y-40 sm:mt-36 sm:space-y-56">
+      <ol className="mt-20 space-y-28 sm:mt-24 sm:space-y-40">
         {shots.map((s, i) => (
           <li key={s.id} className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
             <div className={`lg:col-span-7 ${i % 2 ? "lg:order-2" : ""}`}>
@@ -111,7 +112,7 @@ export function Work() {
 export function Showcase() {
   return (
     <Scene id="showcase" nav="showcase" className="pt-8 sm:pt-16 lg:pt-16">
-      <Clapper n="03" slug="EXT. THE FAIRGROUND — GOLDEN HOUR" camera="Ride the wheel" take={String(showcaseCount)} />
+      <Clapper n="03" slug="EXT. THE FAIRGROUND — GOLDEN HOUR" take={String(showcaseCount)} />
       <Reveal>
         <h2 className="rack mt-12 max-w-[16ch] text-[clamp(2.6rem,6vw,5.5rem)] font-semibold leading-[0.95] tracking-[-0.055em]">
           Things I&apos;ve shipped.
@@ -145,19 +146,65 @@ export function Showcase() {
   );
 }
 
-/** Scene 03: the story so far, set like end-of-film credits. */
+/**
+ * Scene 01: the story so far, right after the opening, because a senior
+ * résumé is the strongest proof on the page. Set as a call sheet: one row per
+ * role, years in mono, the company large. Dense on purpose; the air is around it.
+ */
 export function Credits() {
   return (
-    <Scene id="credits" nav="story">
-      <Clapper n="05" slug="Montage — six years" camera="Slow roll" />
-      <ol className="mx-auto mt-24 max-w-3xl space-y-16 text-center sm:mt-32 sm:space-y-20">
+    <Scene id="story" nav="story">
+      <Clapper n="01" slug="Montage — six years" take={String(credits.length)} />
+      <div className="mt-12 grid items-end gap-12 lg:grid-cols-12 lg:gap-16">
+        <Reveal className="lg:col-span-7">
+          <h2 className="rack max-w-[14ch] text-[clamp(2.6rem,6vw,5.5rem)] font-semibold leading-[0.95] tracking-[-0.055em]">
+            Six years of shipping AI.
+          </h2>
+          <p className="mt-8 max-w-[40ch] text-[1.15rem] leading-[1.6] text-ink/75">
+            From enterprise assistants to a startup I founded and sold. Here is the person you would work with.
+          </p>
+        </Reveal>
+        {/* The one real photo, framed as a film still. */}
+        <Reveal delay={0.1} className="lg:col-span-5">
+          <figure className="still relative mx-auto w-full max-w-[22rem] lg:ml-auto lg:mr-0">
+            <div className="overflow-hidden rounded-[24px] bg-canvas-shade shadow-[0_40px_80px_-40px_rgba(20,20,20,0.45)] ring-1 ring-rule">
+              <Image
+                src="/akshay-portrait.jpg"
+                alt="Akshay Maru, smiling, in a black t-shirt"
+                width={560}
+                height={700}
+                sizes="(min-width: 1024px) 22rem, 80vw"
+                className="still-img block aspect-[4/5] w-full object-cover"
+              />
+            </div>
+            <span
+              aria-hidden
+              className="absolute -left-3 top-6 -rotate-6 rounded-full bg-sun px-3 py-1.5 font-mono text-[0.68rem] font-medium uppercase tracking-[0.14em] text-ink shadow-[0_10px_24px_-12px_rgba(20,20,20,0.5)]"
+            >
+              Still · 2026
+            </span>
+            <figcaption className="mt-4 flex items-center gap-3 font-mono text-[0.72rem] uppercase tracking-[0.1em] text-ink-faint">
+              <span className="h-px w-6 bg-ink/30" aria-hidden />
+              Akshay Maru · India · freelance
+            </figcaption>
+          </figure>
+        </Reveal>
+      </div>
+      <ol className="mt-16 border-t border-ink/15 sm:mt-20">
         {credits.map((c, i) => (
-          <Reveal as="li" key={c.where} delay={i * 0.05}>
-            <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-ink-faint">{c.years}</p>
-            <p className="mt-3 text-[clamp(1.1rem,1.6vw,1.3rem)] text-ink-muted">{c.role}</p>
-            <p className="mt-1 text-[clamp(1.8rem,3.6vw,3rem)] font-semibold leading-tight tracking-[-0.045em] text-ink">
-              {c.where}
+          <Reveal
+            as="li"
+            key={c.where}
+            delay={i * 0.04}
+            className="group grid gap-x-8 gap-y-1 border-b border-ink/15 py-6 sm:grid-cols-12 sm:items-baseline sm:py-7"
+          >
+            <p className="font-mono text-[0.75rem] uppercase tracking-[0.12em] text-ink-faint sm:col-span-2">{c.years}</p>
+            <p className="text-[clamp(1.5rem,2.6vw,2.2rem)] font-semibold leading-tight tracking-[-0.04em] text-ink sm:col-span-6">
+              <span className="bg-[linear-gradient(var(--color-sun),var(--color-sun))] bg-[length:0%_0.32em] bg-left-bottom bg-no-repeat transition-[background-size] duration-500 ease-out group-hover:bg-[length:100%_0.32em]">
+                {c.where}
+              </span>
             </p>
+            <p className="text-[1rem] text-ink-muted sm:col-span-4 sm:text-right">{c.role}</p>
           </Reveal>
         ))}
       </ol>
@@ -168,8 +215,8 @@ export function Credits() {
 /** Scene 04: the community. Wide shot, the people the work is for. */
 export function Community() {
   return (
-    <Scene id="community" nav="story" className="bg-[linear-gradient(180deg,transparent,#fff7d6_30%,#fff7d6_70%,transparent)]">
-      <Clapper n="06" slug={community.slug} camera={community.camera} />
+    <Scene id="community" nav="story" className="!pt-0 bg-[linear-gradient(180deg,transparent,#fff7d6_30%,#fff7d6_70%,transparent)]">
+      <Clapper n="06" slug={community.slug} />
       <Reveal>
         <h2 className="rack mt-12 text-[clamp(2.6rem,6vw,5.5rem)] font-semibold leading-[0.95] tracking-[-0.055em]">
           {community.title[0]}
@@ -178,7 +225,7 @@ export function Community() {
         </h2>
       </Reveal>
 
-      <div className="mt-24 grid items-start gap-16 lg:grid-cols-12">
+      <div className="mt-16 grid items-start gap-16 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <Viewfinder
             src="/broll/community"
@@ -230,7 +277,7 @@ export function NextScene() {
       <section id="next" className="relative isolate overflow-hidden px-6 pb-24 pt-32 sm:px-10 sm:pb-32 sm:pt-48">
         <div aria-hidden className="sun-wash absolute inset-x-0 bottom-0 -z-10 h-[90%] rotate-180" />
         <div className="mx-auto max-w-6xl">
-          <Clapper n="07" slug={nextScene.slug} camera="Your call" />
+          <Clapper n="07" slug={nextScene.slug} />
           <Reveal>
             <h2 className="rack mt-12 text-[clamp(3rem,9vw,8rem)] font-semibold leading-[0.9] tracking-[-0.06em]">
               {nextScene.title[0]}

@@ -22,6 +22,8 @@ const serif = Source_Serif_4({
   weight: ["600", "700"],
   style: ["italic"],
   display: "swap",
+  // Only inner pages use it: don't preload it on every route.
+  preload: false,
 });
 
 // Heavy condensed poster face for the big display lines (2026-12 revamp).
@@ -30,6 +32,7 @@ const poster = Anton({
   subsets: ["latin"],
   weight: "400",
   display: "swap",
+  preload: false,
 });
 
 const plexMono = IBM_Plex_Mono({

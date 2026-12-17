@@ -4,11 +4,11 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Sun } from "lucide-react";
+import { callHref } from "@/lib/content";
 
 type NavId = "hey" | "story" | "work" | "showcase" | "chat";
 
 const NAV: { id: NavId; label: string; hash?: string; href?: string }[] = [
-  { id: "hey", label: "Hey", hash: "top" },
   { id: "story", label: "Story", hash: "story" },
   { id: "work", label: "Work", hash: "work" },
   { id: "showcase", label: "Showcase", href: "/showcase" },
@@ -16,7 +16,8 @@ const NAV: { id: NavId; label: string; hash?: string; href?: string }[] = [
 ];
 
 /**
- * One black pill, centred at the top of every page: Hey · Story · Work · Showcase · Chat.
+ * One black pill, centred at the top of every page: Story · Work · Showcase · Chat,
+ * then the one action that matters, "Book a call", in sun yellow on every page.
  * On the home page the pill follows the scene in view: each section carries
  * data-nav="hey|story|work|showcase" and the one nearest the top lights up in sun yellow.
  */
@@ -70,6 +71,14 @@ export function SiteHeader() {
               </Link>
             );
           })}
+          <a
+            href={callHref()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-0.5 shrink-0 rounded-full bg-sun px-3 py-1.5 text-[0.9rem] font-semibold tracking-[-0.01em] text-ink transition-transform hover:-translate-y-px sm:ml-1 sm:px-4 sm:text-[0.95rem]"
+          >
+            Book<span className="hidden sm:inline"> a call</span>
+          </a>
         </nav>
       </header>
       {!home && <div className="h-20" aria-hidden />}

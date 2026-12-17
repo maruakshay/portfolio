@@ -23,7 +23,7 @@ export const profile = {
   // switches from a pre-written email to the scheduler.
   booking: "https://calendar.app.google/XVvjoayuq9H6iPxZA",
   /** Face photo in /public, e.g. "/akshay.jpg". Empty = hidden. */
-  photo: "/akshay.jpg",
+  photo: "/akshay-portrait.jpg",
 };
 
 /** Every "Book a call" CTA points here: the scheduler if set, else a ready email. */

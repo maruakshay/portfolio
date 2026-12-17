@@ -620,11 +620,11 @@ html:not(.js-reveal) .clap-stick {
 /* Rack focus: headings arrive soft and pull into focus. */
 html.js-reveal .reveal:not(.is-in) .rack,
 html.js-reveal .reveal:not(.is-in).rack {
-  filter: blur(10px);
+  filter: blur(4px);
 }
 html.js-reveal .reveal .rack,
 html.js-reveal .reveal.rack {
-  transition: filter 0.9s cubic-bezier(0.25, 1, 0.5, 1) var(--reveal-delay, 0s);
+  transition: filter 0.6s cubic-bezier(0.25, 1, 0.5, 1) var(--reveal-delay, 0s);
 }
 
 /* Anamorphic flare: a thin warm streak across the sun. */
@@ -653,4 +653,23 @@ figure:hover .thirds { opacity: 0.5; }
   .clap-stick { transform: none; animation: none !important; }
   .flare { animation: none; }
   html.js-reveal .reveal:not(.is-in) .rack { filter: none; }
+}
+
+/* Portrait still (Credits): develops from soft and warm to sharp, once. */
+html.js-reveal .reveal:not(.is-in) .still-img {
+  filter: saturate(0.4) blur(3px);
+  transform: scale(1.06);
+}
+html.js-reveal .reveal .still-img {
+  transition:
+    filter 0.9s cubic-bezier(0.25, 1, 0.5, 1) calc(var(--reveal-delay, 0s) + 0.1s),
+    transform 1.2s cubic-bezier(0.25, 1, 0.5, 1) var(--reveal-delay, 0s);
+}
+.still:hover .still-img {
+  transform: scale(1.03);
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js-reveal .reveal:not(.is-in) .still-img { filter: none; transform: none; }
+  .still:hover .still-img { transform: none; }
 }
