@@ -194,7 +194,7 @@ export function ChatFull({ embedded = false }: { embedded?: boolean } = {}) {
               <ArrowUp className="size-[1.1rem]" />
             </button>
           </div>
-          <p className="mt-3 text-center font-mono text-[0.68rem] uppercase tracking-[0.12em] text-ink-faint">
+          <p className="mt-3 text-center font-mono text-[0.72rem] uppercase tracking-[0.12em] text-ink-faint">
             Answers come from my résumé · no made-up facts
           </p>
         </div>

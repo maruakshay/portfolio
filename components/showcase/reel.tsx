@@ -32,7 +32,7 @@ function Frame({ item, priority, sizes }: { item: ShowItem; priority?: boolean; 
           <i className="block size-2.5 rounded-full bg-[#28c840]" />
         </span>
         <span
-          className={`mx-auto truncate rounded-md px-3 py-0.5 font-mono text-[0.68rem] tracking-[0.02em] ${
+          className={`mx-auto truncate rounded-md px-3 py-0.5 font-mono text-[0.72rem] tracking-[0.02em] ${
             item.dark ? "bg-white/10" : "bg-white/80"
           }`}
         >

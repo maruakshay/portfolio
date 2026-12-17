@@ -8,30 +8,39 @@ import { worlds } from "@/lib/story";
 import { Clapper } from "./clapper";
 import { Reveal } from "@/components/home/motion";
 
-/** A muted loop that plays only while on screen. */
+/**
+ * A muted loop that loads and plays only while on screen. It has no src until
+ * it first scrolls into view, so the copy hidden by CSS (phone vs desktop
+ * layout) never downloads.
+ */
 function Loop({ src, label }: { src: string; label: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const reduce = useReducedMotion();
   useEffect(() => {
     const v = ref.current;
     if (!v || reduce) return;
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()), {
-      threshold: 0.2,
-    });
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          if (!v.getAttribute("src")) v.src = `${src}.mp4`;
+          v.play().catch(() => {});
+        } else v.pause();
+      },
+      { threshold: 0.2 },
+    );
     io.observe(v);
     return () => io.disconnect();
-  }, [reduce]);
+  }, [reduce, src]);
   return (
     <video
       ref={ref}
-      src={`${src}.mp4`}
       poster={`${src}.jpg`}
       muted
       loop
       playsInline
-      preload="metadata"
+      preload="none"
       aria-label={label}
-      className="block aspect-video w-full rounded-[20px] object-cover lg:max-w-[min(34rem,52svh*16/9)]"
+      className="block aspect-video w-full rounded-[20px] object-cover lg:w-auto lg:max-w-[34rem] lg:h-[min(32svh,19rem)]"
     />
   );
 }
@@ -39,7 +48,7 @@ function Loop({ src, label }: { src: string; label: string }) {
 function Meta({ items, dark = false }: { items: string[]; dark?: boolean }) {
   return (
     <p
-      className={`flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.68rem] uppercase tracking-[0.12em] ${
+      className={`flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.72rem] uppercase tracking-[0.12em] ${
         dark ? "text-canvas/55" : "text-ink-faint"
       }`}
     >
@@ -56,9 +65,9 @@ function Meta({ items, dark = false }: { items: string[]; dark?: boolean }) {
 function WorkPanel() {
   const w = worlds.work;
   return (
-    <div className="flex h-full flex-col justify-center gap-8 px-6 py-16 sm:px-10 lg:gap-6 lg:px-14 lg:py-10">
+    <div className="flex h-full flex-col justify-center gap-8 px-6 py-16 sm:px-10 lg:gap-[min(1.5rem,2.6svh)] lg:px-14 lg:pb-10 lg:pt-24">
       <Meta items={[w.tag, w.camera, w.lens]} />
-      <h3 className="max-w-[14ch] text-[clamp(2.2rem,4vw,3.6rem)] font-semibold leading-[0.98] tracking-[-0.05em]">
+      <h3 className="max-w-[14ch] text-[clamp(2.2rem,4vw,3.6rem)] font-semibold leading-[0.98] tracking-[-0.05em] lg:text-[clamp(2rem,min(4vw,6.2svh),3.6rem)]">
         {w.title}
       </h3>
       <Loop src="/broll/apps" label="B-roll: miii-cli fixing its own failing test" />
@@ -77,9 +86,9 @@ function WorkPanel() {
 function PlayPanel() {
   const p = worlds.play;
   return (
-    <div className="flex h-full flex-col justify-center gap-8 bg-ink px-6 py-16 text-canvas sm:px-10 lg:gap-6 lg:px-14 lg:py-10">
+    <div className="flex h-full flex-col justify-center gap-8 bg-ink px-6 py-16 text-canvas sm:px-10 lg:gap-[min(1.5rem,2.6svh)] lg:px-14 lg:pb-10 lg:pt-24">
       <Meta items={[p.tag, p.camera, p.lens]} dark />
-      <h3 className="max-w-[14ch] text-[clamp(2.2rem,4vw,3.6rem)] font-semibold leading-[0.98] tracking-[-0.05em] text-canvas">
+      <h3 className="max-w-[14ch] text-[clamp(2.2rem,4vw,3.6rem)] font-semibold leading-[0.98] tracking-[-0.05em] text-canvas lg:text-[clamp(2rem,min(4vw,6.2svh),3.6rem)]">
         {p.title}
       </h3>
       <Loop src="/broll/builds" label="B-roll: a 3D eye built for fun, shared on @akshaay.builds" />
@@ -115,7 +124,6 @@ export function TwoWorlds() {
   const edge = useTransform(scrollYProgress, [0.08, 0.6], [100, 50], { clamp: true });
   const clip = useMotionTemplate`inset(0 0 0 ${edge}%)`;
   const left = useMotionTemplate`${edge}%`;
-  const bridge = useTransform(scrollYProgress, [0.62, 0.78], [0, 1]);
 
   return (
     <section id="worlds" data-nav="story" aria-labelledby="worlds-title" className="pt-16 sm:pt-24">
@@ -128,7 +136,7 @@ export function TwoWorlds() {
         >
           {worlds.title[0]}
           <br />
-          <span className="text-ink/40">{worlds.title[1]}</span>
+          <span className="text-ink/55">{worlds.title[1]}</span>
         </h2>
         </Reveal>
       </div>
@@ -160,20 +168,17 @@ export function TwoWorlds() {
             </motion.div>
             {/* The edge of the wipe, with its cut card */}
             <motion.div aria-hidden style={{ left }} className="absolute inset-y-0 w-px bg-sun">
-              <span className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-sun px-3 py-1.5 font-mono text-[0.68rem] font-medium uppercase tracking-[0.14em] text-ink">
+              <span className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-sun px-3 py-1.5 font-mono text-[0.72rem] font-medium uppercase tracking-[0.14em] text-ink">
                 Cut to:
               </span>
             </motion.div>
-            <motion.p
-              style={{ opacity: bridge }}
-              className="absolute inset-x-0 bottom-8 text-center text-[1.35rem] font-medium tracking-[-0.03em]"
-            >
-              <span className="rounded-full bg-canvas px-5 py-2.5 text-ink shadow-[0_12px_30px_-14px_rgba(20,20,20,0.5)]">
-                {worlds.bridge}
-              </span>
-            </motion.p>
           </div>
         </div>
+      )}
+      {!reduce && (
+        <p className="mx-auto hidden max-w-6xl px-10 pb-8 pt-20 text-[clamp(1.3rem,2.4vw,2rem)] font-medium tracking-[-0.03em] text-ink lg:block">
+          {worlds.bridge}
+        </p>
       )}
     </section>
   );

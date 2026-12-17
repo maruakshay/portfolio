@@ -179,7 +179,7 @@ export function Credits() {
             </div>
             <span
               aria-hidden
-              className="absolute -left-3 top-6 -rotate-6 rounded-full bg-sun px-3 py-1.5 font-mono text-[0.68rem] font-medium uppercase tracking-[0.14em] text-ink shadow-[0_10px_24px_-12px_rgba(20,20,20,0.5)]"
+              className="absolute -left-3 top-6 -rotate-6 rounded-full bg-sun px-3 py-1.5 font-mono text-[0.72rem] font-medium uppercase tracking-[0.14em] text-ink shadow-[0_10px_24px_-12px_rgba(20,20,20,0.5)]"
             >
               Still · 2026
             </span>
@@ -221,7 +221,7 @@ export function Community() {
         <h2 className="rack mt-12 text-[clamp(2.6rem,6vw,5.5rem)] font-semibold leading-[0.95] tracking-[-0.055em]">
           {community.title[0]}
           <br />
-          <span className="text-ink/45">{community.title[1]}</span>
+          <span className="text-ink/55">{community.title[1]}</span>
         </h2>
       </Reveal>
 

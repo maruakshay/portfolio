@@ -69,13 +69,13 @@ export function Opening() {
       )}
 
       <p
-        className="fade-rise absolute right-6 top-24 hidden text-right font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink/50 sm:right-10 sm:top-28 sm:block"
+        className="fade-rise absolute right-6 top-24 hidden text-right font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink-faint sm:right-10 sm:top-28 sm:block"
         style={{ animationDelay: "0.4s" }}
       >
         {opening.billing.join(" · ")}
       </p>
 
-      <p className="fade-rise absolute left-6 top-24 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink/50 sm:left-10 sm:top-28">
+      <p className="fade-rise absolute left-6 top-24 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-ink-faint sm:left-10 sm:top-28">
         Fade in:
       </p>
 

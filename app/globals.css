@@ -1,12 +1,11 @@
 @import "tailwindcss";
 
 /*
-  Design System: "Night Edition"
-  Near-black page, warm off-white type, one electric orange used only on
-  CTAs and key numbers. Inter Tight sets all normal text and headlines;
-  Source Serif 4 bold italic (<em>, .hl) highlights the words that make the
-  point. IBM Plex Mono annotates. Token names are kept from the
-  previous system so every inner page re-themes from here ("volt" = accent).
+  Design System: "Sun film" (see DESIGN.md)
+  Warm white canvas, ink type, one colour: sun yellow. Inter Tight sets
+  everything people read; <em> and .hl get a sun highlight under the words
+  that make the point. IBM Plex Mono annotates. Token names are kept from
+  earlier systems so every inner page re-themes from here ("volt" = ink).
 */
 
 @theme {
@@ -17,7 +16,7 @@
   --color-rule: rgba(20, 20, 20, 0.1);
   --color-ink: #141414;
   --color-ink-muted: rgba(20, 20, 20, 0.66);
-  --color-ink-faint: rgba(20, 20, 20, 0.48);
+  --color-ink-faint: rgba(20, 20, 20, 0.6); /* 4.8:1 on canvas: AA for small labels */
 
   /* Accent — ink black for CTAs (like the pill nav), sun yellow for light.
      "volt" keeps its name so every inner page re-themes from here. */
@@ -127,14 +126,18 @@
     text-wrap: balance;
   }
 
-  /* The highlight: serif bold italic, a different voice from the sans. */
+  /* The highlight: same type, a sun marker stroke under the words. */
   em,
   .hl {
-    font-family: var(--font-serif);
-    font-weight: 700;
-    font-style: italic;
-    letter-spacing: -0.02em;
+    font-style: normal;
     color: var(--color-ink);
+    background-image: linear-gradient(var(--color-sun), var(--color-sun));
+    background-repeat: no-repeat;
+    background-size: 100% 0.32em;
+    background-position: 0 88%;
+    padding: 0 0.06em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 
   ::selection {

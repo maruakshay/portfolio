@@ -25,7 +25,7 @@ export function ShowcaseGrid({ limit = 6 }: { limit?: number }) {
                 <span className="size-2 rounded-full bg-[#ff5f57]" />
                 <span className="size-2 rounded-full bg-[#febc2e]" />
                 <span className="size-2 rounded-full bg-[#28c840]" />
-                <span className={`ml-2 truncate font-mono text-[0.62rem] tracking-[0.04em] ${item.dark ? "text-canvas/50" : "text-ink-faint"}`}>
+                <span className={`ml-2 truncate font-mono text-[0.72rem] tracking-[0.04em] ${item.dark ? "text-canvas/50" : "text-ink-faint"}`}>
                   {item.domain}
                 </span>
               </div>
@@ -44,7 +44,7 @@ export function ShowcaseGrid({ limit = 6 }: { limit?: number }) {
               <div>
                 <div className="flex items-center gap-2.5">
                   <h3 className="text-[1.35rem] font-semibold leading-tight tracking-[-0.035em] text-ink">{item.title.replace(/ · Live$/, "")}</h3>
-                  <span className={`rounded-full px-2 py-0.5 text-[0.68rem] font-semibold ${STATUS_STYLE[item.status]}`}>
+                  <span className={`rounded-full px-2 py-0.5 text-[0.72rem] font-semibold ${STATUS_STYLE[item.status]}`}>
                     {item.status}
                   </span>
                 </div>

@@ -17,7 +17,7 @@ export function Clapper({ n, slug, take = "1" }: { n: string; slug: string; came
             ["Roll", "A"],
           ].map(([k, v]) => (
             <div key={k} className="px-2.5 py-2">
-              <p className="font-mono text-[0.55rem] uppercase tracking-[0.14em] text-canvas/50">{k}</p>
+              <p className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-canvas/50">{k}</p>
               <p className="mt-0.5 text-[1rem] font-semibold leading-none tracking-[-0.03em] text-sun">{v}</p>
             </div>
           ))}

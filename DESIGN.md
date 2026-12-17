@@ -25,18 +25,19 @@ Opening (name, one-line pitch, **Book a call** + See the work) → 01 Credits (t
 
 ## 4. Colour
 
-Canvas and ink do the work. Sun yellow is for the CTA, highlights under one or two words, and the active nav item. Body copy is ink or ink-muted; ink-faint is for small mono labels only.
+Canvas and ink do the work. Sun yellow is for the CTA, highlights under one or two words, and the active nav item. Body copy is ink or ink-muted; ink-faint (60% ink, 4.8:1) is for small mono labels only, never under 0.72rem.
 
 ## 5. Type
 
-One family carries the page (Inter Tight). Size makes the hierarchy: the name is the only element at 18vw+, scene titles clamp to ~5.5rem, body 1.1–1.2rem. Mono labels at 0.7rem+, never below.
+One family carries the page (Inter Tight). `<em>` / `.hl` on any page = a sun marker stroke under the words (no serif italic anywhere). Size makes the hierarchy: the name is the only element at 18vw+, scene titles clamp to ~5.5rem, body 1.1–1.2rem. Mono labels at 0.7rem+, never below.
 
 ## 6. Film language (use sparingly)
 
 - Clapperboard: scene number, take, roll and the slugline. No camera/lens lines.
 - Viewfinder over b-roll: corner brackets, REC + timecode, take. The timecode writes to the DOM directly (no React render per frame).
 - Letterbox bars close in as the opening leaves, desktop only, max 7vh.
-- Cut wipe in Two worlds (200vh sticky on lg+; stacked on phones).
+- Cut wipe in Two worlds (200vh sticky on lg+; stacked on phones). Panels clear the nav (pt-24) and size type/video by svh so they fit 720px laptops.
+- Videos have no src until first in view (preload none), so hidden layout copies never download.
 
 ## 7. Motion
 

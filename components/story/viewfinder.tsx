@@ -49,8 +49,14 @@ export function Viewfinder({
     const v = video.current;
     if (!v || reduce) return;
     const io = new IntersectionObserver(
-      ([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()),
-      { threshold: 0.25 },
+      ([e]) => {
+        if (e.isIntersecting) {
+          // Load on first view, not on page load.
+          if (!v.getAttribute("src")) v.src = `${src}.mp4`;
+          v.play().catch(() => {});
+        } else v.pause();
+      },
+      { threshold: 0.25, rootMargin: "200px 0px" },
     );
     io.observe(v);
     // Written straight to the DOM: no React render on every frame of video.
@@ -62,7 +68,7 @@ export function Viewfinder({
       io.disconnect();
       v.removeEventListener("timeupdate", tick);
     };
-  }, [reduce]);
+  }, [reduce, src]);
 
   return (
     <div ref={wrap} className={`[perspective:1400px] ${className}`}>
@@ -73,12 +79,11 @@ export function Viewfinder({
         <motion.video
           style={reduce ? undefined : { scale: zoom }}
           ref={video}
-          src={`${src}.mp4`}
           poster={`${src}.jpg`}
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="none"
           aria-label={label}
           className="block aspect-video w-full object-cover"
         />
@@ -89,10 +94,10 @@ export function Viewfinder({
           <span className="vf-corner right-4 top-4 border-r-2 border-t-2" />
           <span className="vf-corner bottom-4 left-4 border-b-2 border-l-2" />
           <span className="vf-corner bottom-4 right-4 border-b-2 border-r-2" />
-          <span className="absolute left-8 top-7 flex items-center gap-2 rounded-full bg-ink/80 px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-[0.1em] text-canvas backdrop-blur">
+          <span className="absolute left-8 top-7 flex items-center gap-2 rounded-full bg-ink/80 px-2.5 py-1 font-mono text-[0.72rem] uppercase tracking-[0.1em] text-canvas backdrop-blur">
             <span className="rec-dot" /> Rec · <span ref={tc}>00:00:00</span>
           </span>
-          <span className="absolute right-8 top-7 hidden rounded-full bg-ink/80 px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-[0.1em] text-sun backdrop-blur sm:inline">
+          <span className="absolute right-8 top-7 hidden rounded-full bg-ink/80 px-2.5 py-1 font-mono text-[0.72rem] uppercase tracking-[0.1em] text-sun backdrop-blur sm:inline">
             {take}
           </span>
         </div>
