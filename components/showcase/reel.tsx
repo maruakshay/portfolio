@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   AnimatePresence,
   motion,
@@ -74,9 +75,11 @@ function Meta({ item, n, total, big }: { item: ShowItem; n: number; total: numbe
           big ? "text-[clamp(2.4rem,4.6vw,4.2rem)]" : "text-[clamp(1.8rem,2.8vw,2.5rem)]"
         }`}
       >
+        <a href={item.url} target="_blank" rel="noopener noreferrer" className="rounded-sm outline-offset-4">
         <span className="bg-[linear-gradient(var(--color-sun),var(--color-sun))] bg-[length:0%_0.32em] bg-left-bottom bg-no-repeat pr-0.5 transition-[background-size] duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:bg-[length:100%_0.32em]">
           {item.title}
         </span>
+        </a>
       </h3>
       <p className="mt-2 text-[1.02rem] font-medium text-ink/80">{item.kind}</p>
       <p className={`mt-4 leading-[1.6] text-ink-muted ${big ? "max-w-[40ch] text-[1.08rem]" : "max-w-[48ch] text-[0.98rem]"}`}>
@@ -91,6 +94,17 @@ function Meta({ item, n, total, big }: { item: ShowItem; n: number; total: numbe
           ))}
         </ul>
       )}
+      <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.98rem] font-medium text-ink">
+        <a href={item.url} target="_blank" rel="noopener noreferrer" className="link-underline inline-flex items-center gap-1">
+          Open {item.domain}
+          <ArrowUpRight className="size-4" aria-hidden />
+        </a>
+        {item.caseStudy && (
+          <Link href={`/work/${item.caseStudy}`} className="link-underline">
+            Read the case study
+          </Link>
+        )}
+      </div>
     </div>
   );
 }
@@ -255,21 +269,22 @@ export function Reel({ limit, filters = true, eager = true }: { limit?: number; 
                   transition={{ duration: 0.4, ease: [0.25, 1, 0.5, 1] }}
                 >
                   <Car>
-                    <a
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group block rounded-[16px] outline-offset-8"
-                    >
-                      <div className="grid items-center gap-8 lg:min-h-[78vh] lg:grid-cols-12 lg:gap-14">
-                        <div className={`lg:col-span-8 ${flip ? "lg:order-2" : ""}`}>
-                          <Frame item={item} priority={eager && i === 0} sizes="(min-width: 1024px) 760px, 100vw" />
-                        </div>
-                        <div className={`lg:col-span-4 ${flip ? "lg:order-1" : ""}`}>
-                          <Meta item={item} n={n} total={showcase.length} big />
-                        </div>
+                    <div className="group grid items-center gap-8 lg:min-h-[78vh] lg:grid-cols-12 lg:gap-14">
+                      {/* The picture is a mouse shortcut to the site; the title link inside Meta is the one for keyboards. */}
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        tabIndex={-1}
+                        aria-hidden
+                        className={`block lg:col-span-8 ${flip ? "lg:order-2" : ""}`}
+                      >
+                        <Frame item={item} priority={eager && i === 0} sizes="(min-width: 1024px) 760px, 100vw" />
+                      </a>
+                      <div className={`lg:col-span-4 ${flip ? "lg:order-1" : ""}`}>
+                        <Meta item={item} n={n} total={showcase.length} big />
                       </div>
-                    </a>
+                    </div>
                   </Car>
                 </motion.li>
               );

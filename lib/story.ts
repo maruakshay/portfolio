@@ -41,6 +41,8 @@ export interface Shot {
   proof: string;
   href: string;
   hrefLabel: string;
+  /** Slug of the case study at /work/<slug>, when there is one. */
+  caseStudy?: string;
 }
 
 /** Scene 02: what I create. Three shots, one per craft. */
@@ -70,6 +72,7 @@ export const shots: Shot[] = [
     proof: "An AI coding agent that tests its own work. 56 public releases, any model, free.",
     href: "https://miii.in/",
     hrefLabel: "miii.in",
+    caseStudy: "miii-cli",
   },
   {
     id: "security",
@@ -83,6 +86,7 @@ export const shots: Shot[] = [
     proof: "58 open guides on the OWASP LLM Top 10, free for any team.",
     href: "https://github.com/maruakshay/mii-ai-security",
     hrefLabel: "github.com/maruakshay/mii-ai-security",
+    caseStudy: "mii-ai-security",
   },
 ];
 

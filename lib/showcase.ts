@@ -38,6 +38,8 @@ export interface ShowItem {
   status: ShowStatus;
   /** Dark screenshots get a dark frame so the edge does not glare. */
   dark?: boolean;
+  /** Slug of the case study at /work/<slug>, when there is one. */
+  caseStudy?: string;
 }
 
 export const showcase: ShowItem[] = [
@@ -70,6 +72,7 @@ export const showcase: ShowItem[] = [
     line: "Zoom from lobes and deep nuclei down to neurons, synapses and ion channels. Switch on Alzheimer's, Parkinson's or a stroke and see what changes at every scale.",
     facts: ["5 zoom levels", "Disease simulations"],
     url: "https://neuroatlas-topaz.vercel.app",
+    caseStudy: "neuroatlas",
     domain: "neuroatlas-topaz.vercel.app",
     tags: ["3d", "health"],
     status: "Live",
@@ -82,6 +85,7 @@ export const showcase: ShowItem[] = [
     line: "Orbit the human eye, take it apart, cut it in half, and see what goes wrong in each structure.",
     facts: ["29 parts", "95 conditions"],
     url: "https://eye-anatomy-delta.vercel.app",
+    caseStudy: "eye-anatomy",
     domain: "eye-anatomy-delta.vercel.app",
     tags: ["3d", "health"],
     status: "Live",

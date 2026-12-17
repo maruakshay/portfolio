@@ -21,7 +21,7 @@ In five seconds a visitor knows: senior creative AI developer, six years, open f
 
 ## 2. Page order (app/page.tsx)
 
-Opening (name, one-line pitch, **Book a call** + See the work) → 01 Credits (the résumé, as a call sheet) → 02 Work (three shots with b-roll) → 03 Showcase (Ferris wheel) → 04 Two worlds (sticky wipe) → 05 Why → 06 Community → 07 Next scene (CTA). Proof comes before feelings: the "why" lands after the visitor has seen the work.
+Opening (name, one-line pitch, **Book a call** + See the work) → 01 Credits (the résumé, as a call sheet) → 02 Work (three shots with b-roll) → 03 Showcase (Ferris wheel) → 04 Two worlds (sticky wipe) → 05 Why → 06 Community → 07 Offer (steps + plans from lib/offer.ts) → 08 Next scene (CTA). Case studies (/work/<slug>) are linked from the Work shots, a row at the end of Work, the showcase grid and /showcase. Proof comes before feelings: the "why" lands after the visitor has seen the work.
 
 ## 4. Colour
 

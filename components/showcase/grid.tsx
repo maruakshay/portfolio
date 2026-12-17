@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { STATUS_STYLE, showcase } from "@/lib/showcase";
 import { Reveal } from "@/components/home/motion";
@@ -56,6 +57,14 @@ export function ShowcaseGrid({ limit = 6 }: { limit?: number }) {
               </span>
             </div>
           </a>
+          {item.caseStudy && (
+            <Link
+              href={`/work/${item.caseStudy}`}
+              className="link-underline mt-3 inline-block text-[0.95rem] font-medium text-ink"
+            >
+              Read the case study
+            </Link>
+          )}
         </Reveal>
       ))}
     </ul>

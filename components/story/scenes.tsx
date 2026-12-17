@@ -1,10 +1,12 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { callHref, profile } from "@/lib/content";
 import { community, credits, nextScene, shots, why } from "@/lib/story";
 import { showcase } from "@/lib/showcase";
 import { ShowcaseGrid } from "@/components/showcase/grid";
+import { deepDives } from "@/lib/content";
 
 const showcaseCount = showcase.length;
 import { Reveal } from "@/components/home/motion";
@@ -89,21 +91,44 @@ export function Work() {
               <div className="mt-10 border-l-2 border-sun pl-5">
                 <p className="text-[0.95rem] font-semibold text-ink">{s.credit}</p>
                 <p className="mt-1 max-w-[38ch] text-[0.98rem] leading-[1.55] text-ink-muted">{s.proof}</p>
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link-underline mt-4 inline-flex items-center gap-1.5 text-[0.95rem] font-medium text-ink"
-                >
-                  {s.hrefLabel}
-                  <ArrowUpRight className="size-4" aria-hidden />
-                </a>
+                <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.95rem] font-medium text-ink">
+                  {s.caseStudy && (
+                    <Link href={`/work/${s.caseStudy}`} className="link-underline">
+                      Read the case study
+                    </Link>
+                  )}
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-underline inline-flex items-center gap-1.5"
+                  >
+                    {s.hrefLabel}
+                    <ArrowUpRight className="size-4" aria-hidden />
+                  </a>
+                </div>
               </div>
             </Reveal>
           </li>
         ))}
       </ol>
 
+      <Reveal className="mt-28 border-t border-ink/15 pt-10 sm:mt-36">
+        <p className="font-mono text-[0.75rem] uppercase tracking-[0.12em] text-ink-faint">Case studies · how they were built</p>
+        <ul className="mt-6 flex flex-wrap gap-3">
+          {deepDives.map((d) => (
+            <li key={d.slug}>
+              <Link
+                href={`/work/${d.slug}`}
+                className="group inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white/70 px-5 py-2.5 text-[1rem] font-medium text-ink transition-colors hover:border-ink hover:bg-ink hover:text-canvas"
+              >
+                {d.name}
+                <ArrowUpRight className="size-4 transition-transform group-hover:rotate-45" aria-hidden />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Reveal>
     </Scene>
   );
 }
@@ -277,7 +302,7 @@ export function NextScene() {
       <section id="next" className="relative isolate overflow-hidden px-6 pb-24 pt-32 sm:px-10 sm:pb-32 sm:pt-48">
         <div aria-hidden className="sun-wash absolute inset-x-0 bottom-0 -z-10 h-[90%] rotate-180" />
         <div className="mx-auto max-w-6xl">
-          <Clapper n="07" slug={nextScene.slug} />
+          <Clapper n="08" slug={nextScene.slug} />
           <Reveal>
             <h2 className="rack mt-12 text-[clamp(3rem,9vw,8rem)] font-semibold leading-[0.9] tracking-[-0.06em]">
               {nextScene.title[0]}
